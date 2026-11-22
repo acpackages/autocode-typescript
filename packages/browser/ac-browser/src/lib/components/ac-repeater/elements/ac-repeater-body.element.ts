@@ -20,7 +20,7 @@ import { AC_REPEATER_TAG } from '../consts/ac-repeater-tag.const';
 export class AcRepeaterBodyElement extends AcElementBase {
   private repeater: AcRepeaterElement;
   private repeaterApi: AcRepeaterApi;
-  private currentRows: AcRepeaterRowElement[] = [];
+  public currentRows: AcRepeaterRowElement[] = [];
   // PERF FIX (3.1): Key-based row reconciliation — avoids full DOM teardown on every render
   private _renderedRowMap: Map<string, AcRepeaterRowElement> = new Map();
 
@@ -121,31 +121,50 @@ export class AcRepeaterBodyElement extends AcElementBase {
     // this.style.position = 'relative';
 
     this.autoBindRepeater();
-    // this.scrollable = new AcScrollable({
-    //   element: this,
-    //   options: {
-    //     itemTemplate: (row: IAcRepeaterRow, index: number) => {
-    //       const repeaterRow = new AcRepeaterRowElement();
-    //       repeaterRow.setRow({
-    //         repeaterApi: this.repeaterApi,
-    //         repeaterRow: row,index
-    //       })
-    //       return repeaterRow;
-    //     }
-    //   }
-    // });
-    // this.registerListeners();
+    this.registerListeners();
   }
 
   registerListeners() {
     this.addEventListener('scroll', (e: any) => {
       this.handleElementScroll(e);
     });
+
+    this.addEventListener('click', (e: MouseEvent) => {
+      if (!this.repeaterApi) return;
+      const target = e.target as HTMLElement;
+
+      // Row click for selection if selectOnRowClick enabled
+      const canSelectOnRowClick = this.repeaterApi.selectOnRowClick && this.repeaterApi.allowSelection &&
+        (this.repeaterApi.selectionWorkflowMode === 'alwaysVisible' || this.repeaterApi.isSelecting);
+      if (canSelectOnRowClick) {
+        const rowEl = target?.closest(`.${AcRepeaterCssClassName.IAcRepeaterRow}`) as AcRepeaterRowElement;
+        if (rowEl?.repeaterRow && !target?.closest('input') && !target?.closest('button') && !target?.closest('a') && !target?.closest('select') && !target?.closest('textarea')) {
+          this.repeaterApi.selectRow({ rowId: rowEl.repeaterRow.rowId, event: e });
+        }
+      }
+    });
+
+    this.addEventListener('dblclick', (e: MouseEvent) => {
+      if (!this.repeaterApi) return;
+      const target = e.target as HTMLElement;
+      const rowEl = target?.closest(`.${AcRepeaterCssClassName.IAcRepeaterRow}`) as AcRepeaterRowElement;
+      if (rowEl?.repeaterRow && this.repeaterApi.allowEdit && this.repeaterApi.editMode !== 'none') {
+        this.repeaterApi.startEditingRow({ repeaterRow: rowEl.repeaterRow });
+      }
+    });
   }
 
   setDisplayedRows() {
     // Key-based reconciliation: reuse existing row elements, re-append all in data order.
     const newRows = this.repeaterApi.displayedRepeaterRows;
+
+    if (newRows.length === 0 && this.repeaterApi.repeaterRows.length > 0 && this.repeaterApi.usePagination && this.repeaterApi.pagination) {
+      if (this.repeaterApi.pagination.activePage > 0) {
+        this.repeaterApi.pagination.activePage = this.repeaterApi.pagination.activePage - 1;
+        return;
+      }
+    }
+
     const newIds = new Set(newRows.map((r) => r.rowId));
 
     // Step 1: Remove rows no longer in the displayed set

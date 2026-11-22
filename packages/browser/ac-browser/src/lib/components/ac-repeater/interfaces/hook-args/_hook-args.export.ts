@@ -9,5 +9,6 @@ export * from './ac-repeater-row-add-hook-args.interface';
 export * from './ac-repeater-row-delete-hook-args.interface';
 export * from './ac-repeater-row-focus-hook-args.interface';
 export * from './ac-repeater-row-hook-args.interface';
+export * from './ac-repeater-row-selection-hook-args.interface';
 export * from './ac-repeater-row-update-hook-args.interface';
 export * from './ac-repeater-use-pagination-change-hook-args.interface';

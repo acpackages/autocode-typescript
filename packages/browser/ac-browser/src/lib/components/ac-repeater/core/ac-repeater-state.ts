@@ -7,6 +7,7 @@ export class AcRepeaterState {
   static readonly KeyExtensionStates = "extension_states";
   static readonly KeyPagination = "pagination";
   static readonly KeySortOrder = "sort_order";
+  static readonly KeySelectedRowIds = "selected_row_ids";
 
   repeaterApi!: AcRepeaterApi;
 
@@ -59,6 +60,10 @@ export class AcRepeaterState {
             }
           }
         }
+        if (state[AcRepeaterState.KeySelectedRowIds] && Array.isArray(state[AcRepeaterState.KeySelectedRowIds])) {
+          this.repeaterApi.selectedRowIds = new Set(state[AcRepeaterState.KeySelectedRowIds]);
+          this.repeaterApi.refreshSelection();
+        }
       } finally {
         this.repeaterApi.endStateApplication();
       }
@@ -71,9 +76,10 @@ export class AcRepeaterState {
 
   toJson(): IAcRepeaterState {
     return {
-      extension_states:this.extensionStates,
-      pagination:this.pagination,
-      sort_order:this.sortOrder
+      extension_states: this.extensionStates,
+      pagination: this.pagination,
+      sort_order: this.sortOrder,
+      selected_row_ids: this.repeaterApi ? Array.from(this.repeaterApi.selectedRowIds) : []
     };
   }
 

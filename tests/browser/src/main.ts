@@ -61,6 +61,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         { path: APP_ROUTES.popover.popover, element: { selector: 'popover-page' } },
         { path: APP_ROUTES.repeater.local, element: { selector: 'repeater-offline-page' } },
         { path: APP_ROUTES.repeater.onDemand, element: { selector: 'repeater-on-demand-page' } },
+        { path: APP_ROUTES.repeater.selection, element: { selector: 'repeater-row-selection-page' } },
         { path: APP_ROUTES.reports.basic, element: { selector: 'reports-basic-page' } },
         { path: APP_ROUTES.reports.formatTest, element: { selector: 'format-test-page' } },
         { path: APP_ROUTES.reports.conditional, element: { selector: 'reports-conditional-page' } },

@@ -14,5 +14,15 @@
   acRepeaterRowEditForm: 'ac-repeater-row-edit-form',
   acRepeaterFieldEditorWrapper: 'ac-repeater-field-editor-wrapper',
   acRepeaterFieldEditorLabel: 'ac-repeater-field-editor-label',
-  acRepeaterFieldEditorInput: 'ac-repeater-field-editor-input'
+  acRepeaterFieldEditorInput: 'ac-repeater-field-editor-input',
+  acRepeaterRowSelected: 'ac-repeater-row-selected',
+  acRepeaterRowSelectionActive: 'ac-repeater-row-selection-active',
+  acRepeaterRowSelection: 'ac-repeater-row-selection',
+  acRepeaterRowCheckbox: 'ac-repeater-row-checkbox',
+  acRepeaterSelectAllContainer: 'ac-repeater-select-all-container',
+  acRepeaterSelectAllCheckbox: 'ac-repeater-select-all-checkbox',
+  acRepeaterBtnStartSelection: 'ac-repeater-btn-start-selection',
+  acRepeaterBtnDoneSelection: 'ac-repeater-btn-done-selection',
+  acRepeaterSelectionTriggerContainer: 'ac-repeater-selection-trigger-container',
+  acRepeaterSelectionGroup: 'ac-repeater-selection-group'
 }

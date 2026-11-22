@@ -25,6 +25,10 @@ import { customersData } from "../../data/customers-data";
             <button class="btn btn-outline-dark" (click)="expandAll()">Expand All</button>
             <button class="btn btn-outline-dark" (click)="collapseAll()">Collapse All</button>
           </div>
+          <div class="btn-group btn-group-sm">
+            <button class="btn btn-outline-dark" (click)="deleteSelected()">Delete Selected</button>
+            <button class="btn btn-outline-dark" (click)="deleteFirst()">Delete First</button>
+          </div>
           <div class="ms-auto d-flex align-items-center gap-2">
             <span id="kitchen-sink-status" class="badge bg-primary">Ready</span>
           </div>
@@ -130,9 +134,21 @@ export class DatagridKitchenSinkPage {
     api.data = data;
   }
 
+  deleteFirst() {
+    const data:IAcDatagridRow = this.grid.datagridApi.getRow({index:0})!;
+    // const data:IAcDatagridRow = this.grid.datagridApi.getRow({index:0})!;
+    console.log(data,this.grid.datagridApi.deleteRow({data:data.data,key:'customer_id'}));
+  }
+
+  deleteSelected() {
+    // this.grid.datagridApi.toggleSidePanel();
+  }
+
   toggleSidePanel() {
     this.grid.datagridApi.toggleSidePanel();
   }
+
+
 
   groupByCountry() {
     this.grid.datagridApi.setGroupBy({ fields: ['country'] });

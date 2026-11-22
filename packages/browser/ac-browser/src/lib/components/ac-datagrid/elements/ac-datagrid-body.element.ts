@@ -134,6 +134,74 @@ export class AcDatagridBody extends AcElementBase {
     }, { passive: true });
   }
 
+  deleteRow({ datagridRow, rowElement }: { datagridRow: IAcDatagridRow, rowElement?: any }): Promise<void> {
+    return new Promise((resolve) => {
+      const rowId = datagridRow.rowId;
+      const deletedIndex = datagridRow.index;
+      const rowHeight = this.datagridApi?.rowHeight || 36;
+      const rowEl = rowElement || (rowId ? this.renderedRowsMap.get(rowId) : undefined) || (rowId ? this.currentRows.find(r => r.datagridRow?.rowId === rowId) : undefined);
+
+      const normalRows = this.getNormalRows();
+
+      const removeRow = () => {
+        if (rowEl) {
+          rowEl.remove();
+          rowEl.destroy();
+          if (rowId) {
+            this.renderedRowsMap.delete(rowId);
+          }
+          this.currentRows = this.currentRows.filter(r => r !== rowEl);
+        }
+      };
+
+      if (!rowEl) {
+        // Row is not currently mounted (e.g. virtualized offscreen, on another page, or collapsed in tree)
+        this.setDisplayedRows();
+        resolve();
+        return;
+      }
+
+      if (this.datagridApi?.useVirtualScrolling || this.datagridApi?.usePagination) {
+        removeRow();
+        this.setDisplayedRows();
+        resolve();
+        return;
+      }
+
+      const remainingRows = this.currentRows.filter(r => r !== rowEl);
+      for (let i = 0; i < remainingRows.length; i++) {
+        const mountedEl = remainingRows[i];
+        const r = normalRows[i];
+        if (mountedEl && r) {
+          mountedEl.datagridRow = r;
+          mountedEl.updateIndex(r.index !== undefined && r.index >= 0 ? r.index : i);
+        } else if (mountedEl) {
+          mountedEl.updateIndex(i);
+        }
+      }
+
+      if (this.datagridApi?.animateRows) {
+        rowEl.classList.add('ac-datagrid-row-removing');
+        rowEl.style.setProperty('--row-top', `${deletedIndex * rowHeight}px`);
+        if (this.rowsContainer) {
+          const newHeight = Math.max(0, normalRows.length * rowHeight);
+          this.rowsContainer.style.height = `${newHeight}px`;
+        }
+        setTimeout(() => {
+          removeRow();
+          resolve();
+        }, 250);
+      } else {
+        removeRow();
+        if (this.rowsContainer) {
+          const newHeight = Math.max(0, normalRows.length * rowHeight);
+          this.rowsContainer.style.height = `${newHeight}px`;
+        }
+        resolve();
+      }
+    });
+  }
+
   private onScrollVirtual() {
     if (this.isScrollScheduled) return;
     this.isScrollScheduled = true;
@@ -197,7 +265,9 @@ export class AcDatagridBody extends AcElementBase {
       }
 
       // Row click for selection if selectOnRowClick enabled
-      if (this.datagridApi.selectOnRowClick && this.datagridApi.allowSelection) {
+      const canSelectOnRowClick = this.datagridApi.selectOnRowClick && this.datagridApi.allowSelection &&
+        (this.datagridApi.selectionWorkflowMode === 'alwaysVisible' || this.datagridApi.isSelecting);
+      if (canSelectOnRowClick) {
         const rowEl = target?.closest('ac-datagrid-row') as AcDatagridRowElement;
         if (rowEl?.datagridRow && !target?.closest('input') && !target?.closest('.ac-datagrid-row-expand-icon') && !target?.closest('.ac-datagrid-detail-expand-icon') && !target?.closest('.ac-datagrid-row-drag-handle')) {
           this.datagridApi.selectRow({ rowId: rowEl.datagridRow.rowId, event: e });
@@ -517,60 +587,7 @@ export class AcDatagridBody extends AcElementBase {
     );
   }
 
-  deleteRowAnimated({ datagridRow, rowElement }: { datagridRow: IAcDatagridRow, rowElement?: any }): Promise<void> {
-    return new Promise((resolve) => {
-      const rowId = datagridRow.rowId;
-      const deletedIndex = datagridRow.index;
-      const rowHeight = this.datagridApi?.rowHeight || 36;
-      const rowEl = rowElement || this.renderedRowsMap.get(rowId) || this.currentRows.find(r => r.datagridRow?.rowId === rowId);
 
-      const normalRows = this.getNormalRows();
-      const remainingRows = this.currentRows.filter(r => r !== rowEl);
-      for (let i = 0; i < remainingRows.length; i++) {
-        const mountedEl = remainingRows[i];
-        const r = normalRows[i];
-        if (mountedEl && r) {
-          mountedEl.datagridRow = r;
-          mountedEl.updateIndex(r.index !== undefined && r.index >= 0 ? r.index : i);
-        } else if (mountedEl) {
-          mountedEl.updateIndex(i);
-        }
-      }
-
-      if (rowEl && this.datagridApi?.animateRows) {
-        rowEl.classList.add('ac-datagrid-row-removing');
-        rowEl.style.setProperty('--row-top', `${deletedIndex * rowHeight}px`);
-        if (this.rowsContainer) {
-          const newHeight = Math.max(0, normalRows.length * rowHeight);
-          this.rowsContainer.style.height = `${newHeight}px`;
-        }
-
-        setTimeout(() => {
-          rowEl.remove();
-          rowEl.destroy();
-          if (rowId) {
-            this.renderedRowsMap.delete(rowId);
-          }
-          this.currentRows = this.currentRows.filter(r => r !== rowEl);
-          resolve();
-        }, 250);
-      } else {
-        if (rowEl) {
-          rowEl.remove();
-          rowEl.destroy();
-          if (rowId) {
-            this.renderedRowsMap.delete(rowId);
-          }
-          this.currentRows = this.currentRows.filter(r => r !== rowEl);
-        }
-        if (this.rowsContainer) {
-          const newHeight = Math.max(0, normalRows.length * rowHeight);
-          this.rowsContainer.style.height = `${newHeight}px`;
-        }
-        resolve();
-      }
-    });
-  }
 
   resequenceRows() {
     const normalRows = this.getNormalRows();

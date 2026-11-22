@@ -2,6 +2,7 @@
 .ac-data-sort-toggle-btn {
   background: #fff;
   border: 1px solid #ccc;
+  color:inherit;
   border-radius: 4px;
   padding: 3px 10px;
   cursor: pointer;

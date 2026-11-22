@@ -11,5 +11,7 @@ export const AC_DATAGRID_ICON_CLASS = {
   treeCollapsed: 'fa fa-chevron-right',
   groupExpanded: 'fa fa-chevron-down',
   groupCollapsed: 'fa fa-chevron-right',
-  download: 'fa fa-download'
+  download: 'fa fa-download',
+  selectionStart: 'fa fa-square-check',
+  selectionDone: 'fa fa-xmark'
 }

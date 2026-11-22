@@ -507,19 +507,24 @@ export class AcDataManager {
     return available;
   }
 
-  deleteRow({ data, rowId, key, value }: { data?: any, rowId?: string, key?: string, value?: any }): IAcDataRow | undefined {
-    // PERF FIX (T1.3): Use O(1) map lookup when rowId is provided
+  deleteRow({ data, rowId, index, key, value }: { data?: any, rowId?: string, index?: number, key?: string, value?: any }): IAcDataRow | undefined {
     let dataRow: IAcDataRow | undefined;
-    if (rowId) {
+    if (rowId !== undefined) {
       dataRow = this._rowById.get(rowId);
+    } else if (index !== undefined) {
+      dataRow = this.rows.find((r) => r && r.index === index) || (this.allRows && this.allRows[index]);
     } else {
-      dataRow = this.rows.find((dr: IAcDataRow) => {
-        if (!dr) return false;
-        if (key && value) return dr.data[key] == value;
+      const matcher = (dr: IAcDataRow) => {
+        if (!dr || !dr.data) return false;
+        if (key && value !== undefined) return dr.data[key] == value;
         if (data && key) return dr.data[key] == data[key];
-        if (data) return dr.data == data;
+        if (data) return dr.data === data;
         return false;
-      });
+      };
+      dataRow = this.rows.find(matcher);
+      if (!dataRow && this.allRows) {
+        dataRow = this.allRows.find(matcher);
+      }
     }
 
     if (dataRow) {
@@ -527,26 +532,46 @@ export class AcDataManager {
       const deletedIndex = dataRow.index;
       arrayRemoveByKey(this.allRows, 'rowId', deletedRowId);
 
-      for (let i = 0; i < this.allRows.length; i++) {
-        const r = this.allRows[i];
-        if (r && r.index > deletedIndex) {
-          r.index--;
+      if (deletedIndex !== undefined && deletedIndex >= 0) {
+        for (let i = 0; i < this.allRows.length; i++) {
+          const r = this.allRows[i];
+          if (r && r.index !== undefined && r.index > deletedIndex) {
+            r.index--;
+          }
         }
       }
-      this._totalRows = this.allRows.length;
 
       // Remove from lookup maps
       this._rowById.delete(deletedRowId);
-      if (this.dataUniqueValueKey && dataRow.data[this.dataUniqueValueKey] !== undefined) {
+      if (this.dataUniqueValueKey && dataRow.data && dataRow.data[this.dataUniqueValueKey] !== undefined) {
         this._uniqueValueToRowId.delete(dataRow.data[this.dataUniqueValueKey]);
       }
 
       this._invalidateRowCache();
 
+      const newTotal = (deletedIndex !== undefined && deletedIndex >= 0)
+        ? Math.max(0, this._totalRows - 1)
+        : this._totalRows;
+      this.totalRows = newTotal;
+
       if (this.displayCount > 0) {
-        this.displayCount = Math.min(this.displayCount, this.allRows.length);
-        this.displayEndIndex = this.displayStartIndex + this.displayCount - 1;
+        let newStart = this.displayStartIndex >= 0 ? this.displayStartIndex : 0;
+        if (newStart >= this.allRows.length && this.allRows.length > 0) {
+          newStart = Math.max(0, Math.floor((this.allRows.length - 1) / this.displayCount) * this.displayCount);
+        }
+        this.setDisplayedRows({
+          startIndex: newStart,
+          rowsCount: this.displayCount,
+          force: true
+        });
+      } else {
+        this.setDisplayedRows({
+          startIndex: this.displayStartIndex,
+          rowsCount: this.displayCount,
+          force: true
+        });
       }
+
       this.hooks.execute({ hook: AC_DATA_MANAGER_HOOK.RowDelete, args: { dataRow: dataRow } });
       this.events.execute({ event: AC_DATA_MANAGER_EVENT.RowDelete, args: { dataRow: dataRow } });
     }

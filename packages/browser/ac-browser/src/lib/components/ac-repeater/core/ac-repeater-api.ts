@@ -9,6 +9,8 @@ import { IAcRepeaterDisplayedRowsChangeEvent } from "../interfaces/event-args/ac
 import { IIAcRepeaterRowEvent } from "../interfaces/event-args/ac-repeater-row-event.interface";
 import { IIAcRepeaterRowPositionChangeEvent } from "../interfaces/event-args/ac-repeater-row-position-change-event.interface";
 import { IAcRepeaterTotalRowsChangeEvent } from "../interfaces/event-args/ac-repeater-total-rows-change-event.interface";
+import { IAcRepeaterRowSelectionChangeEvent } from "../interfaces/event-args/ac-repeater-row-selection-change-event.interface";
+import { IAcRepeaterRowSelectionHookArgs } from "../interfaces/hook-args/ac-repeater-row-selection-hook-args.interface";
 import { IAcRepeaterExtensionEnabledHookArgs } from "../interfaces/hook-args/ac-repeater-extension-enabled-hook-args.interface";
 import { IIAcRepeaterRowAddHookArgs } from "../interfaces/hook-args/ac-repeater-row-add-hook-args.interface";
 import { IIAcRepeaterRowDeleteHookArgs } from "../interfaces/hook-args/ac-repeater-row-delete-hook-args.interface";
@@ -25,6 +27,7 @@ import { AcRepeaterElement } from "../elements/ac-repeater.element";
 import { AcEnumDataSourceType } from "../../../enums/ac-enum-data-source-type.enum";
 import { IAcRepeaterFieldDef } from "../interfaces/ac-repeater-field-def.interface";
 import { IAcRepeaterRowEditorArgs } from "../interfaces/callback-args/ac-repeater-row-editor-args.interface";
+import { IAcRepeaterRowRendererElementArgs } from "../interfaces/callback-args/ac-repeater-row-renderer-element-args.interface";
 
 export class AcRepeaterApi {
 
@@ -99,11 +102,129 @@ export class AcRepeaterApi {
   hoverRowId?: string;
   pagination?: AcPaginationElement;
   sortOrder: AcSortOrder = new AcSortOrder();
-  rowRendererFunction?: any;
+  private _rowRendererFunction?: ((args: IAcRepeaterRowRendererElementArgs) => HTMLElement | string | void) | any;
+  get rowRendererFunction(): ((args: IAcRepeaterRowRendererElementArgs) => HTMLElement | string | void) | any {
+    return this._rowRendererFunction;
+  }
+  set rowRendererFunction(value: ((args: IAcRepeaterRowRendererElementArgs) => HTMLElement | string | void) | any) {
+    if (this._rowRendererFunction !== value) {
+      this._rowRendererFunction = value;
+      this.refreshRows();
+    }
+  }
+
+  refreshRows(): void {
+    if (this.repeaterRows.length > 0) {
+      const hookArgs: IAcRepeaterDisplayedRowsChangeEvent = {
+        displayedRows: this.displayedRepeaterRows,
+        repeaterApi: this
+      };
+      this.hooks.execute({ hook: AcEnumRepeaterHook.DisplayedRowsChange, args: hookArgs });
+      this.events.execute({ event: AcEnumRepeaterEvent.DisplayedRowsChange, args: hookArgs });
+    }
+  }
   rowEditorFunction?: (args: IAcRepeaterRowEditorArgs) => HTMLElement;
   allowEdit: boolean = false;
   editMode: 'row' | 'none' = 'row';
   activeEditingRow?: any;
+
+  selectionMode: 'none' | 'single' | 'multiple' = 'multiple';
+
+  private _allowSelection: boolean = false;
+  get allowSelection(): boolean {
+    return this._allowSelection;
+  }
+  set allowSelection(value: boolean) {
+    if (this._allowSelection !== value) {
+      this._allowSelection = value;
+      const hookArgs: IAcRepeaterRowSelectionHookArgs = {
+        repeaterApi: this,
+        value: value
+      };
+      this.hooks?.execute({ hook: AcEnumRepeaterHook.AllowSelectionChange, args: hookArgs });
+      this.refreshSelectionUI();
+    }
+  }
+
+  private _allowMultipleSelection: boolean = true;
+  get allowMultipleSelection(): boolean {
+    return this._allowMultipleSelection;
+  }
+  set allowMultipleSelection(value: boolean) {
+    if (this._allowMultipleSelection !== value) {
+      this._allowMultipleSelection = value;
+      const hookArgs: IAcRepeaterRowSelectionHookArgs = {
+        repeaterApi: this,
+        value: value
+      };
+      this.hooks?.execute({ hook: AcEnumRepeaterHook.AllowMultipleSelectionChange, args: hookArgs });
+      this.refreshSelectionUI();
+    }
+  }
+
+  selectOnRowClick: boolean = false;
+  showSelectionCheckbox: boolean = true;
+  showSelectAllInHeader: boolean = true;
+  selectionWorkflowMode: 'interactive' | 'alwaysVisible' = 'interactive';
+
+  private _isSelecting: boolean = false;
+  get isSelecting(): boolean {
+    return this._isSelecting;
+  }
+  set isSelecting(value: boolean) {
+    if (this._isSelecting !== value) {
+      this._isSelecting = value;
+      this.refreshSelectionUI();
+    }
+  }
+
+  startSelection(): void {
+    if (!this.allowSelection) return;
+    this._isSelecting = true;
+    const eventArgs = {
+      repeaterApi: this,
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData()
+    };
+    this.hooks?.execute({ hook: AcEnumRepeaterHook.SelectionStart, args: eventArgs });
+    this.events?.execute({ event: AcEnumRepeaterEvent.SelectionStart, args: eventArgs });
+    this.refreshSelectionUI();
+  }
+
+  completeSelection(): void {
+    this._isSelecting = false;
+    const eventArgs = {
+      repeaterApi: this,
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData()
+    };
+    this.hooks?.execute({ hook: AcEnumRepeaterHook.SelectionComplete, args: eventArgs });
+    this.events?.execute({ event: AcEnumRepeaterEvent.SelectionComplete, args: eventArgs });
+    this.refreshSelectionUI();
+  }
+
+  cancelSelection({ clear = false }: { clear?: boolean } = {}): void {
+    if (clear) {
+      this.clearSelection();
+    }
+    this._isSelecting = false;
+    const eventArgs = {
+      repeaterApi: this,
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData()
+    };
+    this.hooks?.execute({ hook: AcEnumRepeaterHook.SelectionCancel, args: eventArgs });
+    this.events?.execute({ event: AcEnumRepeaterEvent.SelectionCancel, args: eventArgs });
+    this.refreshSelectionUI();
+  }
+
+  selectedRowIds: Set<string> = new Set<string>();
+  isAllSelected: boolean = false;
+  deselectedRowIds: Set<string> = new Set<string>();
+  lastSelectedRowIndex: number = -1;
 
   // PERF FIX (1.4): O(1) row lookup Maps — rebuilt on every DisplayedRowsChange
   private _rowByIdMap: Map<string, IAcRepeaterRow> = new Map();
@@ -201,23 +322,48 @@ export class AcRepeaterApi {
     return repeaterRow;
   }
 
-  deleteRow({ data, rowId, key, value, highlightRow = false }: { data?: any, rowId?: string, key?: string, value?: any, highlightRow?: boolean }) {
-    const dataRow = this.dataManager.deleteRow({ data, rowId, key, value });
-    if (dataRow) {
-      const repeaterRow = dataRow as IAcRepeaterRow;
+  deleteRow({ data, rowId, index, key, value, highlightRow = false }: { data?: any, rowId?: string, index?: number, key?: string, value?: any, highlightRow?: boolean }) {
+    let targetRow: IAcRepeaterRow | undefined;
+    if (rowId) {
+      targetRow = this.getRowById({ rowId });
+    } else if (index !== undefined) {
+      targetRow = this.getRowByIndex({ index });
+    } else if (key && value !== undefined) {
+      targetRow = this.getRowByKeyValue({ key, value });
+    }
+
+    const resolvedRowId = rowId || targetRow?.rowId;
+    const dataRow = this.dataManager.deleteRow({ data, rowId: resolvedRowId, index, key, value });
+    const rowToDelete = targetRow || (dataRow as IAcRepeaterRow | undefined);
+
+    if (rowToDelete) {
+      const deletedId = rowToDelete.rowId;
+      if (deletedId) {
+        this.selectedRowIds.delete(deletedId);
+        this.deselectedRowIds.delete(deletedId);
+        this._rowByIdMap.delete(deletedId);
+        if (rowToDelete.index !== undefined) {
+          this._rowByIndexMap.delete(rowToDelete.index);
+        }
+        if (this.activeEditingRow?.rowId === deletedId) {
+          this.activeEditingRow = undefined;
+        }
+      }
+
       const deleteHookArgs: IIAcRepeaterRowDeleteHookArgs = {
         repeaterApi: this,
-        repeaterRow: repeaterRow,
+        repeaterRow: rowToDelete,
         highlightRow: highlightRow
       };
       this.hooks.execute({ hook: AcEnumRepeaterHook.RowDelete, args: deleteHookArgs });
 
       const eventArgs: IIAcRepeaterRowEvent = {
         repeaterApi: this,
-        repeaterRow: repeaterRow
+        repeaterRow: rowToDelete
       };
       this.events.execute({ event: AcEnumRepeaterEvent.RowDelete, args: eventArgs });
     }
+    return rowToDelete;
   }
 
   enableExtension({ extensionName }: { extensionName: string }): AcRepeaterExtension | null {
@@ -344,6 +490,181 @@ export class AcRepeaterApi {
 
   endStateApplication(): void {
     this._applyingState = false;
+  }
+
+  isRowSelected(rowId: string): boolean {
+    if (this.isAllSelected) {
+      return !this.deselectedRowIds.has(rowId);
+    }
+    return this.selectedRowIds.has(rowId);
+  }
+
+  selectRow({ rowId, isSelected, event }: { rowId: string, isSelected?: boolean, event?: MouseEvent }) {
+    const row = this.getRowById({ rowId });
+    if (!row) return;
+
+    if (this.selectionMode === 'single' || !this.allowMultipleSelection) {
+      this.isAllSelected = false;
+      this.deselectedRowIds.clear();
+      this.selectedRowIds.clear();
+      this.selectedRowIds.add(rowId);
+      this.lastSelectedRowIndex = row.index;
+    } else {
+      if (event && event.shiftKey && this.lastSelectedRowIndex >= 0) {
+        const start = Math.min(this.lastSelectedRowIndex, row.index);
+        const end = Math.max(this.lastSelectedRowIndex, row.index);
+        for (let i = start; i <= end; i++) {
+          const r = this.displayedRepeaterRows[i];
+          if (r) {
+            if (this.isAllSelected) {
+              this.deselectedRowIds.delete(r.rowId);
+            } else {
+              this.selectedRowIds.add(r.rowId);
+            }
+          }
+        }
+      } else {
+        const shouldSelect = isSelected !== undefined ? isSelected : !this.isRowSelected(rowId);
+        if (this.isAllSelected) {
+          if (shouldSelect) {
+            this.deselectedRowIds.delete(rowId);
+          } else {
+            this.deselectedRowIds.add(rowId);
+            if (this.deselectedRowIds.size >= this.displayedRepeaterRows.length) {
+              this.isAllSelected = false;
+              this.deselectedRowIds.clear();
+              this.selectedRowIds.clear();
+            }
+          }
+        } else {
+          if (shouldSelect) {
+            this.selectedRowIds.add(rowId);
+          } else {
+            this.selectedRowIds.delete(rowId);
+          }
+        }
+        this.lastSelectedRowIndex = row.index;
+      }
+    }
+
+    const eventArgs: IAcRepeaterRowSelectionChangeEvent = {
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData(),
+      repeaterApi: this
+    };
+
+    this.hooks.execute({ hook: AcEnumRepeaterHook.RowSelectionChange, args: eventArgs });
+    this.events.execute({ event: AcEnumRepeaterEvent.RowSelectionChange, args: eventArgs });
+
+    this.refreshSelection();
+  }
+
+  selectAll() {
+    this.isAllSelected = true;
+    this.deselectedRowIds.clear();
+    this.selectedRowIds.clear();
+    for (const row of this.displayedRepeaterRows) {
+      this.selectedRowIds.add(row.rowId);
+    }
+    const eventArgs: IAcRepeaterRowSelectionChangeEvent = {
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData(),
+      repeaterApi: this
+    };
+    this.hooks.execute({ hook: AcEnumRepeaterHook.RowSelectionChange, args: eventArgs });
+    this.events.execute({ event: AcEnumRepeaterEvent.RowSelectionChange, args: eventArgs });
+    this.refreshSelection();
+  }
+
+  clearSelection() {
+    this.isAllSelected = false;
+    this.deselectedRowIds.clear();
+    this.selectedRowIds.clear();
+    this.lastSelectedRowIndex = -1;
+    const eventArgs: IAcRepeaterRowSelectionChangeEvent = {
+      selectedRowIds: [],
+      selectedRows: [],
+      selectedData: [],
+      repeaterApi: this
+    };
+    this.hooks.execute({ hook: AcEnumRepeaterHook.RowSelectionChange, args: eventArgs });
+    this.events.execute({ event: AcEnumRepeaterEvent.RowSelectionChange, args: eventArgs });
+    this.refreshSelection();
+  }
+
+  toggleSelectAll() {
+    const allDisplayedSelected = this.isAllSelected
+      ? this.deselectedRowIds.size === 0
+      : (this.selectedRowIds.size === this.displayedRepeaterRows.length && this.displayedRepeaterRows.length > 0);
+    if (allDisplayedSelected) {
+      this.clearSelection();
+    } else {
+      this.selectAll();
+    }
+  }
+
+  getSelectedRows(): IAcRepeaterRow[] {
+    if (this.isAllSelected) {
+      return this.repeaterRows.filter(r => !this.deselectedRowIds.has(r.rowId));
+    }
+    return this.repeaterRows.filter(r => this.selectedRowIds.has(r.rowId));
+  }
+
+  getSelectedData(): any[] {
+    return this.getSelectedRows().map(r => r.data);
+  }
+
+  getSelectedRowsDataKeyValues({ key }: { key: string }): any[] {
+    const selectedKeyValues: any[] = [];
+    for (const row of this.getSelectedRows()) {
+      if (row.data && row.data[key] !== undefined) {
+        selectedKeyValues.push(row.data[key]);
+      }
+    }
+    return selectedKeyValues;
+  }
+
+  setRowSelection({ repeaterRow, isSelected, rowId, key, value }: { repeaterRow?: IAcRepeaterRow, rowId?: string, key?: string, value?: any, isSelected: boolean }) {
+    if (repeaterRow == undefined && rowId) {
+      repeaterRow = this.getRowById({ rowId });
+    } else if (repeaterRow == undefined && key && value !== undefined) {
+      repeaterRow = this.getRowByKeyValue({ key, value });
+    }
+    if (repeaterRow) {
+      this.selectRow({ rowId: repeaterRow.rowId, isSelected });
+    }
+  }
+
+  refreshSelection() {
+    if (this.repeater) {
+      const header = this.repeater.querySelector('ac-repeater-header') as any;
+      if (header && typeof header.refreshSelection === 'function') {
+        header.refreshSelection();
+      }
+      const body = this.repeater.querySelector('ac-repeater-body') as any;
+      if (body?.currentRows) {
+        for (const rowEl of body.currentRows) {
+          if (typeof rowEl.refreshSelection === 'function') {
+            rowEl.refreshSelection();
+          }
+        }
+      }
+    }
+  }
+
+  refreshSelectionUI() {
+    if (this.repeater) {
+      const header = this.repeater.querySelector('ac-repeater-header') as any;
+      if (header && typeof header.render === 'function') {
+        header.render();
+      }
+      const body = this.repeater.querySelector('ac-repeater-body') as any;
+      if (body && typeof body.setDisplayedRows === 'function') {
+        body.setDisplayedRows();
+      }
+    }
   }
 
   destroy() {

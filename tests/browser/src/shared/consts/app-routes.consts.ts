@@ -79,7 +79,8 @@ export const APP_ROUTES = {
   repeater:{
     local: '/repeater/local',
     offline:'/repeater/offline',
-    onDemand:'/repeater/on-demand'
+    onDemand:'/repeater/on-demand',
+    selection:'/repeater/selection'
   },
   reports: {
     basic: '/reports/basic',

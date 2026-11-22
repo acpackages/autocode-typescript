@@ -163,7 +163,10 @@ export class AcDatagridInternalCellElement extends AcElementBase {
     }
 
     // 2. Selection Checkbox / Radio
-    if (this.datagridApi.allowSelection) {
+    const canShowCheckbox = !!(this.datagridApi.allowSelection &&
+      (this.datagridApi.selectionWorkflowMode === 'alwaysVisible' || this.datagridApi.isSelecting));
+
+    if (canShowCheckbox) {
       const isSingle = this.datagridApi.selectionMode === 'single' || !this.datagridApi.allowMultipleSelection;
       const chk = document.createElement('input');
       chk.type = isSingle ? 'radio' : 'checkbox';

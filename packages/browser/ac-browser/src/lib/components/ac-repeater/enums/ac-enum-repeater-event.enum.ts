@@ -41,5 +41,8 @@
   SortOrderChange: 'SORT_ORDER_CHANGE',
   TotalRowsChange: 'TOTAL_ROWS_CHANGE',
   FieldsChange: 'FIELDS_CHANGE',
-  RowFieldValueChange: 'ROW_FIELD_VALUE_CHANGE'
+  RowFieldValueChange: 'ROW_FIELD_VALUE_CHANGE',
+  SelectionStart: 'SELECTION_START',
+  SelectionComplete: 'SELECTION_COMPLETE',
+  SelectionCancel: 'SELECTION_CANCEL'
 }

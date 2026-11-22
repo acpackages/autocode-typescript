@@ -24,6 +24,8 @@ import { IAcDatagridColumnHookArgs } from "../interfaces/hook-args/ac-datagrid-c
 import { IAcDatagridUsePaginationChangeHookArgs } from "../interfaces/hook-args/ac-datagrid-use-pagination-change-hook-args.interface";
 import { AcDatagridState } from "../models/ac-datagrid-state.model";
 import { IAcDatagridRowHookArgs } from "../interfaces/hook-args/ac-datagrid-row-hook-args.interface";
+import { IAcDatagridRowDeleteHookArgs } from "../interfaces/hook-args/ac-datagrid-row-delete-hook-args.interface";
+import { IAcDatagridRowEvent } from "../interfaces/event-args/ac-datagrid-row-event.interface";
 import { IAcDatagridExtensionEnabledHookArgs } from "../interfaces/hook-args/ac-datagrid-extension-enabled-hook-args.interface";
 import { IAcDatagridRowFocusHookArgs } from "../interfaces/hook-args/ac-datagrid-row-focus-hook-args.interface";
 import { IAcDatagridState } from "../interfaces/ac-datagrid-state.interface";
@@ -561,6 +563,59 @@ export class AcDatagridApi {
     }
   }
   selectOnRowClick: boolean = false;
+  selectionWorkflowMode: 'interactive' | 'alwaysVisible' = 'interactive';
+  private _isSelecting: boolean = false;
+  get isSelecting(): boolean { return this._isSelecting; }
+  set isSelecting(value: boolean) {
+    if (this._isSelecting !== value) {
+      this._isSelecting = value;
+      this.renderInternalCells();
+    }
+  }
+
+  startSelection(): void {
+    if (!this.allowSelection) return;
+    this._isSelecting = true;
+    const eventArgs = {
+      datagridApi: this,
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData()
+    };
+    this.hooks?.execute({ hook: AC_DATAGRID_HOOK.SelectionStart, args: eventArgs });
+    this.events?.execute({ event: AC_DATAGRID_EVENT.SelectionStart, args: eventArgs });
+    this.renderInternalCells();
+  }
+
+  completeSelection(): void {
+    this._isSelecting = false;
+    const eventArgs = {
+      datagridApi: this,
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData()
+    };
+    this.hooks?.execute({ hook: AC_DATAGRID_HOOK.SelectionComplete, args: eventArgs });
+    this.events?.execute({ event: AC_DATAGRID_EVENT.SelectionComplete, args: eventArgs });
+    this.renderInternalCells();
+  }
+
+  cancelSelection({ clear = false }: { clear?: boolean } = {}): void {
+    if (clear) {
+      this.clearSelection();
+    }
+    this._isSelecting = false;
+    const eventArgs = {
+      datagridApi: this,
+      selectedRowIds: Array.from(this.selectedRowIds),
+      selectedRows: this.getSelectedRows(),
+      selectedData: this.getSelectedData()
+    };
+    this.hooks?.execute({ hook: AC_DATAGRID_HOOK.SelectionCancel, args: eventArgs });
+    this.events?.execute({ event: AC_DATAGRID_EVENT.SelectionCancel, args: eventArgs });
+    this.renderInternalCells();
+  }
+
   selectedRowIds: Set<string> = new Set<string>();
   /** True when "select all" has been activated. When true, every row is considered
    *  selected UNLESS its rowId appears in deselectedRowIds. This survives row-ID
@@ -982,9 +1037,9 @@ export class AcDatagridApi {
   }
 
 
-  deleteRow({ data, rowId, key, value, highlightCells = false }: { data?: any, rowId?: string, key?: string, value?: any, highlightCells?: boolean }) {
-    this.logger.log('Deleting row', { rowId, key, value: value ? '[provided]' : 'undefined', highlightCells });
-    const targetRow = this.getRow({ data, rowId, key, value });
+  deleteRow({ data, rowId, index, key, value, highlightCells = false }: { data?: any, rowId?: string, index?: number, key?: string, value?: any, highlightCells?: boolean }) {
+    this.logger.log('Deleting row', { rowId, index, key, value: value !== undefined ? '[provided]' : 'undefined', highlightCells });
+    const targetRow = this.getRow({ data, rowId, index, key, value });
     const body = this.datagrid?.datagridBody as any;
     const resolvedRowId = rowId || targetRow?.rowId;
     const rowEl = targetRow?.element ||
@@ -995,35 +1050,55 @@ export class AcDatagridApi {
       rowEl.classList.add('ac-datagrid-row-removing');
     }
 
-    const datagridRow: IAcDatagridRow | undefined = this.dataManager.deleteRow({ data, rowId: resolvedRowId, key, value }) as IAcDatagridRow;
+    const datagridRow: IAcDatagridRow | undefined = this.dataManager.deleteRow({ data, rowId: resolvedRowId, index, key, value }) as IAcDatagridRow;
     const rowToDelete = targetRow || datagridRow;
 
     if (rowToDelete) {
       this.logger.log('Row deleted from dataManager', { rowId: rowToDelete.rowId });
+
+      this._displayedRowsDirty = true;
+      this._cachedDisplayedRows = undefined;
+
+      const deletedId = rowToDelete.rowId;
+      if (deletedId) {
+        this.selectedRowIds.delete(deletedId);
+        this.deselectedRowIds.delete(deletedId);
+        this.expandedRowIds.delete(deletedId);
+        this.expandedDetailRowIds.delete(deletedId);
+        this.loadingRowIds.delete(deletedId);
+        if (this.activeEditRowId === deletedId) {
+          this.activeEditRowId = undefined;
+        }
+        if (this.activeDatagridRow?.rowId === deletedId) {
+          this.activeDatagridRow = undefined;
+        }
+        if (this.activeDatagridCell?.datagridRow?.rowId === deletedId) {
+          this.activeDatagridCell = undefined;
+        }
+      }
+
       if (this.hasTreeOrGroup) {
         this.processTreeVisibility();
       }
-      if (this.animateRows && body?.deleteRowAnimated) {
-        body.deleteRowAnimated({ datagridRow: rowToDelete, rowElement: rowEl });
-      } else {
-        if (body) {
-          if (rowEl) {
-            rowEl.remove();
-            rowEl.destroy?.();
-            this.logger.log('Removed row element from DOM');
-          }
-          if (rowToDelete.rowId) {
-            body.renderedRowsMap?.delete(rowToDelete.rowId);
-          }
-          body.currentRows = body.currentRows.filter(
-            (r: any) => r !== rowEl && (!rowToDelete.rowId || r.datagridRow?.rowId !== rowToDelete.rowId)
-          );
-          body.resequenceRows?.();
-        }
-      }
+
+      body?.deleteRow({ datagridRow: rowToDelete, rowElement: rowEl });
+
+      const hookArgs: IAcDatagridRowDeleteHookArgs = {
+        datagridApi: this,
+        datagridRow: rowToDelete,
+        highlightCells: highlightCells
+      };
+      this.hooks.execute({ hook: AC_DATAGRID_HOOK.RowDelete, args: hookArgs });
+
+      const eventArgs: IAcDatagridRowEvent = {
+        datagridApi: this,
+        datagridRow: rowToDelete
+      };
+      this.events.execute({ event: AC_DATAGRID_EVENT.RowDelete, args: eventArgs });
     } else {
       this.logger.log('No row found to delete');
     }
+    return rowToDelete;
   }
 
   destroy() {
@@ -1528,7 +1603,9 @@ export class AcDatagridApi {
   getInternalColumnWidth(): number {
     let width = 0;
     if (this.allowRowDragging) width += 22;
-    if (this.allowSelection) width += 24;
+    if (this.allowSelection) {
+      width += (this.isSelecting && this.selectionWorkflowMode !== 'alwaysVisible') ? 44 : 24;
+    }
     if (this.showRowNumbers) width += 34;
     if (this.hasTreeOrGroup) width += 22;
     if (this.hasMasterDetail) width += 22;

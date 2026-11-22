@@ -3,6 +3,7 @@
 import { AcDatagridApi } from "../core/ac-datagrid-api";
 import { acAddClassToElement, acRegisterCustomElement } from "../../../utils/ac-element-functions";
 import { AC_DATAGRID_CLASS_NAME } from "../consts/ac-datagrid-css-class-name.const";
+import { AC_DATAGRID_ICON_CLASS } from "../consts/ac-datagrid-icon-class.const";
 import { AcElementBase } from "../../../core/ac-element-base";
 import { AC_DATAGRID_TAG } from "../_ac-datagrid.export";
 
@@ -70,16 +71,55 @@ export class AcDatagridInternalHeaderCellElement extends AcElementBase {
     const container = this.querySelector(`.${AC_DATAGRID_CLASS_NAME.acDatagridInternalHeaderCellContainer}`) as HTMLElement;
     if (!container || !this.datagridApi) return;
 
-    if (this.datagridApi.allowSelection && this.datagridApi.allowMultipleSelection && this.datagridApi.selectionMode !== 'single') {
-      const chk = document.createElement('input');
-      chk.type = 'checkbox';
-      chk.className = AC_DATAGRID_CLASS_NAME.acDatagridSelectAllCheckbox;
-      chk.addEventListener('change', (e) => {
-        e.stopPropagation();
-        this.datagridApi?.toggleSelectAll();
-      });
-      container.appendChild(chk);
-      this.checkboxElement = chk;
+    if (this.datagridApi.allowSelection) {
+      const isInteractive = this.datagridApi.selectionWorkflowMode !== 'alwaysVisible';
+      if (isInteractive && !this.datagridApi.isSelecting) {
+        const startBtn = document.createElement('button');
+        startBtn.type = 'button';
+        startBtn.className = AC_DATAGRID_CLASS_NAME.acDatagridBtnStartSelection;
+        startBtn.title = 'Start selection';
+        startBtn.setAttribute('aria-label', 'Start selection');
+        startBtn.innerHTML = `<i class="${AC_DATAGRID_ICON_CLASS.selectionStart}"></i>`;
+        startBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.datagridApi?.startSelection();
+        });
+        container.appendChild(startBtn);
+        this.checkboxElement = undefined;
+      } else {
+        const selectionGroup = document.createElement('div');
+        selectionGroup.className = AC_DATAGRID_CLASS_NAME.acDatagridSelectionGroup;
+
+        if (isInteractive) {
+          const doneBtn = document.createElement('button');
+          doneBtn.type = 'button';
+          doneBtn.className = AC_DATAGRID_CLASS_NAME.acDatagridBtnDoneSelection;
+          doneBtn.title = 'Complete selection';
+          doneBtn.setAttribute('aria-label', 'Complete selection');
+          doneBtn.innerHTML = `<i class="${AC_DATAGRID_ICON_CLASS.selectionDone}"></i>`;
+          doneBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.datagridApi?.completeSelection();
+          });
+          selectionGroup.appendChild(doneBtn);
+        }
+
+        if (this.datagridApi.allowMultipleSelection && this.datagridApi.selectionMode !== 'single') {
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.className = AC_DATAGRID_CLASS_NAME.acDatagridSelectAllCheckbox;
+          chk.addEventListener('change', (e) => {
+            e.stopPropagation();
+            this.datagridApi?.toggleSelectAll();
+          });
+          selectionGroup.appendChild(chk);
+          this.checkboxElement = chk;
+        } else {
+          this.checkboxElement = undefined;
+        }
+
+        container.appendChild(selectionGroup);
+      }
     } else {
       this.checkboxElement = undefined;
     }

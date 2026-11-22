@@ -14,8 +14,8 @@ import { AcEnumRepeaterEvent } from "../enums/ac-enum-repeater-event.enum";
 import { IAcRepeaterRowEditorArgs } from "../interfaces/callback-args/ac-repeater-row-editor-args.interface";
 
 export class AcRepeaterRowElement extends AcElementBase {
-  private repeaterApi: AcRepeaterApi;
-  private repeaterRow!: IAcRepeaterRow;
+  public repeaterApi!: AcRepeaterApi;
+  public repeaterRow!: IAcRepeaterRow;
   swappingRowPosition: boolean = false;
   private renderingElement: HTMLElement | null = null;
   // PERF FIX (2.1): hookSubscriptionIds kept for extension use; RowUpdate moved to body-level delegation
@@ -119,20 +119,82 @@ export class AcRepeaterRowElement extends AcElementBase {
     }, { passive: true });
   }
 
+  refreshSelection() {
+    if (!this.repeaterApi || !this.repeaterRow) return;
+    const isSelectionActive = !!(this.repeaterApi.allowSelection &&
+      (this.repeaterApi.selectionWorkflowMode === 'alwaysVisible' || this.repeaterApi.isSelecting));
+    this.classList.toggle(AcRepeaterCssClassName.acRepeaterRowSelectionActive, isSelectionActive);
+    this.classList.toggle('selection-active', isSelectionActive);
+
+    const isSelected = this.repeaterApi.isRowSelected(this.repeaterRow.rowId);
+    this.classList.toggle(AcRepeaterCssClassName.acRepeaterRowSelected, isSelected);
+    const chk = this.querySelector(`.${AcRepeaterCssClassName.acRepeaterRowCheckbox}`) as HTMLInputElement;
+    if (chk) {
+      chk.checked = isSelected;
+    }
+  }
+
   render() {
     this.clearRenderingElement();
-    if (this.repeaterApi.rowRendererFunction) {
-      acClearElement({ element: this });
+    acClearElement({ element: this });
+
+    const isSelectionActive = !!(this.repeaterApi?.allowSelection &&
+      (this.repeaterApi.selectionWorkflowMode === 'alwaysVisible' || this.repeaterApi.isSelecting));
+    this.classList.toggle(AcRepeaterCssClassName.acRepeaterRowSelectionActive, isSelectionActive);
+    this.classList.toggle('selection-active', isSelectionActive);
+
+    const canShowCheckbox = isSelectionActive && this.repeaterApi?.showSelectionCheckbox !== false;
+
+    if (canShowCheckbox) {
+      const isSingle = this.repeaterApi.selectionMode === 'single' || !this.repeaterApi.allowMultipleSelection;
+      const selectionContainer = document.createElement('div');
+      selectionContainer.className = AcRepeaterCssClassName.acRepeaterRowSelection;
+
+      const chk = document.createElement('input');
+      chk.type = isSingle ? 'radio' : 'checkbox';
+      if (isSingle) {
+        chk.name = `ac-rep-sel-${(this.repeaterApi.repeater as any)?.id || 'default'}`;
+      }
+      chk.className = AcRepeaterCssClassName.acRepeaterRowCheckbox;
+      chk.checked = this.repeaterApi.isRowSelected(this.repeaterRow.rowId);
+
+      chk.addEventListener('click', (e: MouseEvent) => {
+        e.stopPropagation();
+        this.repeaterApi?.selectRow({
+          rowId: this.repeaterRow.rowId,
+          isSelected: isSingle ? true : chk.checked,
+          event: e
+        });
+      });
+
+      selectionContainer.appendChild(chk);
+      this.appendChild(selectionContainer);
+    }
+
+    if (this.repeaterApi?.rowRendererFunction) {
       const args: IAcRepeaterRowRendererElementArgs = {
         rowElement: this,
         row: this.repeaterRow
       };
-      this.renderingElement = this.repeaterApi.rowRendererFunction(args);
-      this.append(this.renderingElement);
+      const rendered = this.repeaterApi.rowRendererFunction(args);
+      if (rendered instanceof Node) {
+        this.renderingElement = rendered as HTMLElement;
+        this.appendChild(rendered);
+      } else if (typeof rendered === 'string') {
+        const temp = document.createElement('div');
+        temp.innerHTML = rendered;
+        const el = (temp.firstElementChild as HTMLElement) ?? temp;
+        this.renderingElement = el;
+        this.appendChild(el);
+      }
     } else {
-      // PERF FIX (3.2): textContent avoids HTML parsing overhead and XSS risk vs innerHTML
-      this.textContent = JSON.stringify(this.repeaterRow.data);
+      const textContainer = document.createElement('div');
+      textContainer.textContent = JSON.stringify(this.repeaterRow?.data);
+      this.appendChild(textContainer);
+      this.renderingElement = textContainer;
     }
+
+    this.refreshSelection();
   }
 
   setRow({ repeaterApi, repeaterRow, index }: { repeaterApi: AcRepeaterApi, repeaterRow: IAcRepeaterRow, index?: number }) {

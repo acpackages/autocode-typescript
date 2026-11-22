@@ -90,11 +90,14 @@ export function arrayRemove<T>(arr: T[], value: T): T[] {
     return arrayRemoveByIndex(arr,index);
 }
 
-export function arrayRemoveByKey<T>(arr: T[],key:string, value: any): T[] {
-    const index = arr.findIndex((element:any, index, array)=>{
-      return element[key] == value;
+export function arrayRemoveByKey<T>(arr: T[], key: string, value: any): T[] {
+    const index = arr.findIndex((element: any) => {
+        return element != null && element[key] == value;
     });
-    return arrayRemoveByIndex(arr,index);
+    if (index === -1) {
+        return arr;
+    }
+    return arrayRemoveByIndex(arr, index);
 }
 
 /**
@@ -105,7 +108,9 @@ export function arrayRemoveByKey<T>(arr: T[],key:string, value: any): T[] {
  * @returns A new array with the element at the specified index removed.
  */
 export function arrayRemoveByIndex<T>(arr: T[], index: number): T[] {
-    arr.splice(index, 1);
+    if (index >= 0 && index < arr.length) {
+        arr.splice(index, 1);
+    }
     return arr;
 }
 

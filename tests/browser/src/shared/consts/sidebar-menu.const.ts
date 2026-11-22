@@ -114,7 +114,8 @@ export const SIDEBAR_NAV: IAppNavItem[] = [
     label: 'Repeater',
     children: [
       { label: 'Offline', route: APP_ROUTES.repeater.local },
-      { label: 'On Demand', route: APP_ROUTES.repeater.onDemand }
+      { label: 'On Demand', route: APP_ROUTES.repeater.onDemand },
+      { label: 'Row Selection', route: APP_ROUTES.repeater.selection }
     ],
   },
   {

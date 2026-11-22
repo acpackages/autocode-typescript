@@ -21,5 +21,12 @@
   FieldsChange: 'FIELDS_CHANGE',
   RowEditStart: 'ROW_EDIT_START',
   RowEditStop: 'ROW_EDIT_STOP',
-  RowFieldValueChange: 'ROW_FIELD_VALUE_CHANGE'
+  RowFieldValueChange: 'ROW_FIELD_VALUE_CHANGE',
+  RowSelectionChange: 'ROW_SELECTION_CHANGE',
+  AllowSelectionChange: 'ALLOW_SELECTION_CHANGE',
+  AllowMultipleSelectionChange: 'ALLOW_MULTIPLE_SELECTION_CHANGE',
+  MultipleRowSelectionChange: 'MULTIPLE_ROW_SELECTION_CHANGE',
+  SelectionStart: 'SELECTION_START',
+  SelectionComplete: 'SELECTION_COMPLETE',
+  SelectionCancel: 'SELECTION_CANCEL'
 }

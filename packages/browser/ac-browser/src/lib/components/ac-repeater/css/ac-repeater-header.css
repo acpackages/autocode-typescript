@@ -12,6 +12,71 @@ ac-repeater-header {
   gap: 12px;
 }
 
+.ac-repeater-selection-trigger-container,
+.ac-repeater-select-all-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.ac-repeater-btn-start-selection {
+  background: transparent;
+  border: 1px solid var(--ac-border-color, #ccc);
+  border-radius: 4px;
+  color: #555;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.ac-repeater-btn-start-selection:hover {
+  background: #e9ecef;
+  color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.ac-repeater-selection-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ac-repeater-btn-done-selection {
+  background: transparent;
+  border: 1px solid var(--ac-border-color, #ccc);
+  border-radius: 4px;
+  color: #666;
+  cursor: pointer;
+  padding: 3px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.ac-repeater-btn-done-selection:hover {
+  background: #f8d7da;
+  border-color: #f5c2c7;
+  color: #dc3545;
+}
+
+.ac-repeater-select-all-checkbox {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
 .ac-repeater-search-container {
   flex: 1;
   display: flex;

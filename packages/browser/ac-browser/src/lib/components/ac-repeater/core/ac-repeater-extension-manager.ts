@@ -2,6 +2,7 @@
 
 import { IAcRepeaterExtension } from "../interfaces/ac-repeater-extension.interface";
 import { AcRepeaterExtension } from "./ac-repeater-extension";
+import { AC_REPEATER_ROW_SELECTION_EXTENSION } from "../extensions/row-selection/_row-selection.export";
 
 export class AcRepeaterExtensionManager {
   private static builtInExtensionsRegistered:boolean = false;
@@ -26,6 +27,7 @@ export class AcRepeaterExtensionManager {
 
   static registerBuiltInExtensions(){
     if(!this.builtInExtensionsRegistered){
+      AcRepeaterExtensionManager.register(AC_REPEATER_ROW_SELECTION_EXTENSION);
       this.builtInExtensionsRegistered = true;
     }
   }

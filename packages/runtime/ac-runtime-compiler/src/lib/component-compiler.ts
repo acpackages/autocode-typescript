@@ -301,8 +301,9 @@ export class ComponentCompiler {
 
     // Resolve elementRefId for each viewChild from the template's idMap
     for (const vc of viewChildren) {
-      const selectorLower = vc.selector.toLowerCase();
-      const resolvedId = templateResult.idMap[selectorLower] || templateResult.idMap[vc.selector];
+      const cleanSelector = vc.selector.startsWith('#') ? vc.selector.slice(1) : vc.selector;
+      const selectorLower = cleanSelector.toLowerCase();
+      const resolvedId = templateResult.idMap[selectorLower] || templateResult.idMap[cleanSelector] || templateResult.idMap[vc.selector];
       if (resolvedId) {
         vc.elementRefId = resolvedId;
       }
@@ -312,7 +313,10 @@ export class ComponentCompiler {
     for (const binding of templateResult.bindings) {
       if (binding.type === 'viewChildren' && binding.selector) {
         const matchingVc = viewChildren.find(
-          vc => vc.selector === binding.selector || vc.selector.toLowerCase() === binding.selector!.toLowerCase()
+          vc => {
+            const cleanVc = vc.selector.startsWith('#') ? vc.selector.slice(1) : vc.selector;
+            return cleanVc === binding.selector || cleanVc.toLowerCase() === binding.selector!.toLowerCase();
+          }
         );
         if (matchingVc) {
           binding.propertyName = matchingVc.propName;

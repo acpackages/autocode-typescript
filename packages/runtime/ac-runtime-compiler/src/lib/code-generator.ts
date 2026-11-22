@@ -78,13 +78,14 @@ export function acGenerateViewChildObject(
   for (const vc of viewChildren) {
     definedProps.add(vc.propName);
     // htmlparser2 lowercases attributes, so do case-insensitive lookup
-    const selectorLower = vc.selector.toLowerCase();
-    const internalId = templateResult.idMap[selectorLower] || templateResult.idMap[vc.selector];
+    const cleanSelector = vc.selector.startsWith('#') ? vc.selector.slice(1) : vc.selector;
+    const selectorLower = cleanSelector.toLowerCase();
+    const internalId = templateResult.idMap[selectorLower] || templateResult.idMap[cleanSelector] || templateResult.idMap[vc.selector];
     if (internalId) {
       viewChildrenDetails[vc.propName] = internalId;
     } else {
       assignments.push(
-        `console.warn('@AcViewChild: Could not find template ref #${vc.selector}');`,
+        `console.warn('@AcViewChild: Could not find template ref #${cleanSelector}');`,
       );
     }
   }
