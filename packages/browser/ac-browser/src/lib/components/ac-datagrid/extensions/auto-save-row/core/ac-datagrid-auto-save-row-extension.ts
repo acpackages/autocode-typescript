@@ -106,6 +106,7 @@ export class AcDatagridAutoSaveRowExtension extends AcDatagridExtension {
           if (columnKey) {
             extensionData.pendingDirtyKeys.add(columnKey);
           }
+          extensionData.changeVersion = (extensionData.changeVersion ?? 0) + 1;
           extensionData.lastChangeTime = new Date();
           extensionData.status = "CHANGED";
           this.datagridApi.events.execute({
@@ -173,6 +174,9 @@ export class AcDatagridAutoSaveRowExtension extends AcDatagridExtension {
       extensionData.status = 'SAVING';
       extensionData.inFlightKeys = new Set(extensionData.pendingDirtyKeys ?? []);
       extensionData.pendingDirtyKeys?.clear();
+      const startVersion = extensionData.changeVersion ?? 0;
+      const inFlightSnapshot: Record<string, any> =
+        datagridRow.data && typeof datagridRow.data === 'object' ? { ...datagridRow.data } : {};
 
       this.datagridApi.events.execute({
         event: AC_DATAGRID_AUTO_SAVE_EVENT_NAME.AutoSaveRowStatusChange, args: {
@@ -202,11 +206,13 @@ export class AcDatagridAutoSaveRowExtension extends AcDatagridExtension {
               extensionData.inFlightKeys?.clear();
 
               const pendingKeys = extensionData.pendingDirtyKeys ?? new Set<string>();
+              const hasInFlightChanges = (extensionData.changeVersion ?? 0) !== startVersion;
 
               // Smart Merge: Apply returned savedData to datagridRow.data for fields NOT modified since save began
               if (responseArgs?.savedData && typeof responseArgs.savedData === 'object') {
                 for (const [key, value] of Object.entries(responseArgs.savedData)) {
-                  if (!pendingKeys.has(key)) {
+                  const isLocallyModified = pendingKeys.has(key) || (hasInFlightChanges && datagridRow.data[key] !== inFlightSnapshot[key]);
+                  if (!isLocallyModified) {
                     datagridRow.data[key] = value;
                   }
                 }
@@ -222,7 +228,7 @@ export class AcDatagridAutoSaveRowExtension extends AcDatagridExtension {
 
               for (const cell of cellsToRefresh) {
                 const cellKey = cell.datagridColumn?.columnKey;
-                if (cellKey && pendingKeys.has(cellKey)) {
+                if (cellKey && (pendingKeys.has(cellKey) || (hasInFlightChanges && datagridRow.data[cellKey] !== inFlightSnapshot[cellKey]))) {
                   continue; // Skip fields modified after save started
                 }
                 const cellEl = cell.element ?? cell;
@@ -236,7 +242,7 @@ export class AcDatagridAutoSaveRowExtension extends AcDatagridExtension {
                 }
               }
 
-              if (pendingKeys.size > 0) {
+              if (pendingKeys.size > 0 || hasInFlightChanges) {
                 // User made modifications while saving was in-flight!
                 extensionData.status = 'CHANGED';
                 this.datagridApi!.events.execute({

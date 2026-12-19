@@ -59,9 +59,9 @@ export class DataDictionaryEditorPage {
       api.enableExtension({ extensionName: AcSqlAnalyzerDDEExtension.extensionName });
 
       // Load multiple dictionaries simultaneously to demonstrate multi-dictionary capability
-      api.setDataDictionaryJson({ dataDictionaryJson: edookaan, dataDictionaryName: 'EdookaanDB' });
+      // api.setDataDictionaryJson({ dataDictionaryJson: edookaan, dataDictionaryName: 'EdookaanDB' });
       api.setDataDictionaryJson({ dataDictionaryJson: accounteaPro, dataDictionaryName: 'AccounteaPro' });
-      api.setDataDictionaryJson({ dataDictionaryJson: actExtEcommerce, dataDictionaryName: 'EcommerceExt' });
+      // api.setDataDictionaryJson({ dataDictionaryJson: actExtEcommerce, dataDictionaryName: 'EcommerceExt' });
 
       // Set active dictionary to first loaded
       const allDicts = api.dataStorage.getDataDictionaries();

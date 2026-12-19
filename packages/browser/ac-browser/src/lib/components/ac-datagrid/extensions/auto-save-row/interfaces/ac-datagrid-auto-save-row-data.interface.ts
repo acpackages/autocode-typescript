@@ -4,4 +4,5 @@ export interface IAcDatagridAutoSaveRowData {
   isSaving?: boolean;
   pendingDirtyKeys?: Set<string>;
   inFlightKeys?: Set<string>;
+  changeVersion?: number;
 }

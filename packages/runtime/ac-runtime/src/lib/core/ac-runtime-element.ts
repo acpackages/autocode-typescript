@@ -139,7 +139,7 @@ export class AcRuntimeElement extends HTMLElement {
       const output = (this.acRuntimeInstance as any)?.[eventName];
       if (output && typeof output.subscribe === 'function') {
         const sub = output.subscribe((args: any) => {
-          const event = new AcRuntimeElementEvent(eventName.toLowerCase(), args, { bubbles: true, cancelable: true, composed: true }) as any;
+          const event = new AcRuntimeElementEvent(eventName.toLowerCase(), args, { bubbles: false, cancelable: true, composed: true }) as any;
           this.dispatchEvent(event);
         });
         if (sub) {

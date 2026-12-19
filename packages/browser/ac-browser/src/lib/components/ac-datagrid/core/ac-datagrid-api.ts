@@ -1468,7 +1468,7 @@ export class AcDatagridApi {
     this.logger.log('Executed RowPositionChange event');
   }
 
-  updateRow({ data, value, key, rowId, highlightCells = true, addIfMissing = false }: { data: any, value?: any, key?: string, rowId?: string, highlightCells?: boolean, addIfMissing?: boolean }): IAcDatagridRow | undefined {
+  updateRow({ data, value, key, rowId, highlightCells = true, addIfMissing = false, excludeColumns = [] }: { data: any, value?: any, key?: string, rowId?: string, highlightCells?: boolean, addIfMissing?: boolean, excludeColumns?:string[] }): IAcDatagridRow | undefined {
     this.logger.log('Updating row', { rowId, key, addIfMissing, highlightCells, dataProvided: !!data, valueProvided: !!value });
     const datagridRow: IAcDatagridRow | undefined = this.dataManager.updateRow({ data, value, key, rowId, addIfMissing }) as IAcDatagridRow;
     if (datagridRow) {
@@ -1477,7 +1477,7 @@ export class AcDatagridApi {
         rowEl.refresh();
       } else if (datagridRow.datagridCells) {
         for (const cell of datagridRow.datagridCells) {
-          if (cell.element && typeof cell.element.refresh === 'function') {
+          if (!excludeColumns.includes(cell.datagridColumn.columnKey) && cell.element && typeof cell.element.refresh === 'function') {
             cell.element.refresh();
           }
           this.logger.log('Refreshed cell', { cellId: cell.cellId });

@@ -16,7 +16,7 @@ AcPipeRegistry.register({
     // Prefer ISO parsing via Luxon to avoid UTC day-shift bugs in Western timezones
     let dt: DateTime;
     if (typeof v === 'string') {
-      dt = DateTime.fromISO(v, { setZone: true });
+      dt = DateTime.fromISO(v, { setZone: true }).toLocal();
       if (!dt.isValid) {
         const d = new Date(v);
         if (!isNaN(d.getTime())) {

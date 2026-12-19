@@ -1,13 +1,13 @@
 export const dataDictionaryJson = {
-  "name": "Accountea - Pro",
-  "version": 26,
+  "name": "AccounteaPro",
+  "version": 28,
   "tables": {
     "act_access_groups": {
       "tableName": "act_access_groups",
       "tableColumns": {
         "access_group_id": {
           "columnName": "access_group_id",
-          "columnType": "AUTO_INCREMENT",
+          "columnType": "UUID",
           "columnProperties": {
             "COLUMN_TITLE": {
               "propertyName": "COLUMN_TITLE",
@@ -2738,6 +2738,389 @@ export const dataDictionaryJson = {
         }
       }
     },
+    "act_bom_human_resources": {
+      "tableName": "act_bom_human_resources",
+      "tableColumns": {
+        "bom_human_resource_id": {
+          "columnName": "bom_human_resource_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "bom_id": {
+          "columnName": "bom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "BOM"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "designation_id": {
+          "columnName": "designation_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Designation / Role"
+            }
+          }
+        },
+        "role_title": {
+          "columnName": "role_title",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Role Title"
+            }
+          }
+        },
+        "headcount_required": {
+          "columnName": "headcount_required",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Headcount Required"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "duration_minutes": {
+          "columnName": "duration_minutes",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Duration (Minutes)"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "60"
+            }
+          }
+        },
+        "estimated_hourly_rate": {
+          "columnName": "estimated_hourly_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Estimated Hourly Rate"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "bom_human_resources"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "bom_human_resource"
+        }
+      }
+    },
+    "act_bom_products": {
+      "tableName": "act_bom_products",
+      "tableColumns": {
+        "bom_product_id": {
+          "columnName": "bom_product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "BOM Product Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "bom_id": {
+          "columnName": "bom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "BOM"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Raw Material"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Required Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "UOM"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "bom_products"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "bom_product"
+        }
+      }
+    },
+    "act_boms": {
+      "tableName": "act_boms",
+      "tableColumns": {
+        "bom_id": {
+          "columnName": "bom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "BOM Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "bom_name": {
+          "columnName": "bom_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "BOM Name"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Finished Product"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Output Batch Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Output UOM"
+            }
+          }
+        },
+        "estimated_duration_minutes": {
+          "columnName": "estimated_duration_minutes",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Estimated Duration (Minutes)"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "60"
+            }
+          }
+        },
+        "is_active": {
+          "columnName": "is_active",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Active?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "bom_remarks": {
+          "columnName": "bom_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
+            }
+          }
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Updated Date/Time"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "boms"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "bom"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_boms"
+        }
+      }
+    },
     "act_chargeable_service_categories": {
       "tableName": "act_chargeable_service_categories",
       "tableColumns": {
@@ -4103,6 +4486,16 @@ export const dataDictionaryJson = {
               "propertyValue": "Party"
             }
           }
+        },
+        "sale_price_list_id": {
+          "columnName": "sale_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Price List"
+            }
+          }
         }
       },
       "tableProperties": {
@@ -5271,6 +5664,158 @@ export const dataDictionaryJson = {
         }
       }
     },
+    "act_departments": {
+      "tableName": "act_departments",
+      "tableColumns": {
+        "department_id": {
+          "columnName": "department_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Department Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "department_name": {
+          "columnName": "department_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Department Name"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "department_code": {
+          "columnName": "department_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Code"
+            }
+          }
+        },
+        "department_remarks": {
+          "columnName": "department_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "departments"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "department"
+        }
+      }
+    },
+    "act_designations": {
+      "tableName": "act_designations",
+      "tableColumns": {
+        "designation_id": {
+          "columnName": "designation_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Designation Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "designation_title": {
+          "columnName": "designation_title",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Designation Title"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "designation_remarks": {
+          "columnName": "designation_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "designations"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "designation"
+        }
+      }
+    },
     "act_devices": {
       "tableName": "act_devices",
       "tableColumns": {
@@ -5522,7 +6067,7 @@ export const dataDictionaryJson = {
           "columnProperties": {
             "COLUMN_TITLE": {
               "propertyName": "COLUMN_TITLE",
-              "propertyValue": "Employee Attendance Id"
+              "propertyValue": "Attendance Id"
             },
             "PRIMARY_KEY": {
               "propertyName": "PRIMARY_KEY",
@@ -5590,21 +6135,204 @@ export const dataDictionaryJson = {
               "propertyName": "COLUMN_TITLE",
               "propertyValue": "Status"
             },
-            "REQUIRED": {
-              "propertyName": "REQUIRED",
-              "propertyValue": true
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "PRESENT"
+            }
+          }
+        },
+        "attendance_datetime": {
+          "columnName": "attendance_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Date/Time"
+            }
+          }
+        },
+        "check_in_datetime": {
+          "columnName": "check_in_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Check-in Date/Time"
+            }
+          }
+        },
+        "check_out_datetime": {
+          "columnName": "check_out_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Check-out Date/Time"
+            }
+          }
+        },
+        "hours_worked": {
+          "columnName": "hours_worked",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Hours Worked"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "8"
+            }
+          }
+        },
+        "attendance_remarks": {
+          "columnName": "attendance_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
             }
           }
         }
       },
       "tableProperties": {
-        "SINGULAR_NAME": {
-          "propertyName": "SINGULAR_NAME",
-          "propertyValue": "employee_attendance"
-        },
         "PLURAL_NAME": {
           "propertyName": "PLURAL_NAME",
           "propertyValue": "employee_attendances"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "employee_attendance"
+        }
+      }
+    },
+    "act_employee_bonuses": {
+      "tableName": "act_employee_bonuses",
+      "tableColumns": {
+        "employee_bonus_id": {
+          "columnName": "employee_bonus_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Bonus Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "employee_id": {
+          "columnName": "employee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Employee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "bonus_name": {
+          "columnName": "bonus_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Bonus Name"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "bonus_datetime": {
+          "columnName": "bonus_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Date/Time"
+            }
+          }
+        },
+        "bonus_amount": {
+          "columnName": "bonus_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "is_paid": {
+          "columnName": "is_paid",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Paid?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "payroll_id": {
+          "columnName": "payroll_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payroll"
+            }
+          }
+        },
+        "bonus_remarks": {
+          "columnName": "bonus_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "employee_bonuses"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "employee_bonus"
         }
       }
     },
@@ -5751,6 +6479,167 @@ export const dataDictionaryJson = {
         }
       }
     },
+    "act_employee_loans": {
+      "tableName": "act_employee_loans",
+      "tableColumns": {
+        "employee_loan_id": {
+          "columnName": "employee_loan_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Loan Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "employee_id": {
+          "columnName": "employee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Employee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "loan_number": {
+          "columnName": "loan_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Loan#"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "loan_datetime": {
+          "columnName": "loan_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Date/Time"
+            }
+          }
+        },
+        "loan_amount": {
+          "columnName": "loan_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Principal Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "monthly_deduction_amount": {
+          "columnName": "monthly_deduction_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Installment Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "total_repaid_amount": {
+          "columnName": "total_repaid_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Total Repaid"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "balance_amount": {
+          "columnName": "balance_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Balance Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "loan_status": {
+          "columnName": "loan_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "ACTIVE"
+            }
+          }
+        },
+        "loan_remarks": {
+          "columnName": "loan_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "employee_loans"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "employee_loan"
+        }
+      }
+    },
     "act_employees": {
       "tableName": "act_employees",
       "tableColumns": {
@@ -5790,11 +6679,7 @@ export const dataDictionaryJson = {
           "columnProperties": {
             "COLUMN_TITLE": {
               "propertyName": "COLUMN_TITLE",
-              "propertyValue": "Code"
-            },
-            "REQUIRED": {
-              "propertyName": "REQUIRED",
-              "propertyValue": true
+              "propertyValue": "Employee Code"
             },
             "USE_FOR_ROW_LIKE_FILTER": {
               "propertyName": "USE_FOR_ROW_LIKE_FILTER",
@@ -5889,6 +6774,10 @@ export const dataDictionaryJson = {
             "COLUMN_TITLE": {
               "propertyName": "COLUMN_TITLE",
               "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "ACTIVE"
             }
           }
         },
@@ -5899,6 +6788,170 @@ export const dataDictionaryJson = {
             "COLUMN_TITLE": {
               "propertyName": "COLUMN_TITLE",
               "propertyValue": "Party"
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "first_name": {
+          "columnName": "first_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "First Name"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "last_name": {
+          "columnName": "last_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Last Name"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "gender": {
+          "columnName": "gender",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Gender"
+            }
+          }
+        },
+        "phone_number": {
+          "columnName": "phone_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Phone Number"
+            }
+          }
+        },
+        "email_address": {
+          "columnName": "email_address",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Email"
+            }
+          }
+        },
+        "department_id": {
+          "columnName": "department_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Department"
+            }
+          }
+        },
+        "designation_id": {
+          "columnName": "designation_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Designation"
+            }
+          }
+        },
+        "joining_datetime": {
+          "columnName": "joining_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Joining Date/Time"
+            }
+          }
+        },
+        "salary_frequency": {
+          "columnName": "salary_frequency",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Salary Frequency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "MONTHLY"
+            }
+          }
+        },
+        "base_rate": {
+          "columnName": "base_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Base Rate"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "bank_name": {
+          "columnName": "bank_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Bank Name"
+            }
+          }
+        },
+        "bank_account_number": {
+          "columnName": "bank_account_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Account Number"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
             }
           }
         }
@@ -9156,6 +10209,412 @@ export const dataDictionaryJson = {
         }
       }
     },
+    "act_payroll_items": {
+      "tableName": "act_payroll_items",
+      "tableColumns": {
+        "payroll_item_id": {
+          "columnName": "payroll_item_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Slip Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "payroll_id": {
+          "columnName": "payroll_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payroll"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "employee_id": {
+          "columnName": "employee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Employee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "salary_frequency": {
+          "columnName": "salary_frequency",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Salary Frequency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "MONTHLY"
+            }
+          }
+        },
+        "base_rate": {
+          "columnName": "base_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Base Rate"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "present_days": {
+          "columnName": "present_days",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Present Days"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "absent_days": {
+          "columnName": "absent_days",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Absent Days"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "total_hours_worked": {
+          "columnName": "total_hours_worked",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Hours Worked"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "earned_basic": {
+          "columnName": "earned_basic",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Earned Basic"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "bonus_amount": {
+          "columnName": "bonus_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Bonus"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "loan_deduction_amount": {
+          "columnName": "loan_deduction_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Loan Deduction"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "other_deductions": {
+          "columnName": "other_deductions",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Other Deductions"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "net_salary": {
+          "columnName": "net_salary",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Net Salary"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "payment_method_id": {
+          "columnName": "payment_method_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payment Method"
+            }
+          }
+        },
+        "disbursement_datetime": {
+          "columnName": "disbursement_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Disbursement Date/Time"
+            }
+          }
+        },
+        "payroll_item_remarks": {
+          "columnName": "payroll_item_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "payroll_items"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "payroll_item"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_payroll_items"
+        }
+      }
+    },
+    "act_payrolls": {
+      "tableName": "act_payrolls",
+      "tableColumns": {
+        "payroll_id": {
+          "columnName": "payroll_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payroll Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "payroll_number": {
+          "columnName": "payroll_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payroll#"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "payroll_month": {
+          "columnName": "payroll_month",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Month"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "payroll_year": {
+          "columnName": "payroll_year",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Year"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "2026"
+            }
+          }
+        },
+        "period_start_datetime": {
+          "columnName": "period_start_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Start Date/Time"
+            }
+          }
+        },
+        "period_end_datetime": {
+          "columnName": "period_end_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "End Date/Time"
+            }
+          }
+        },
+        "payroll_datetime": {
+          "columnName": "payroll_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Processing Date/Time"
+            }
+          }
+        },
+        "total_working_days": {
+          "columnName": "total_working_days",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Working Days"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "30"
+            }
+          }
+        },
+        "payroll_amount": {
+          "columnName": "payroll_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Total Net Payout"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Finalized?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "payroll_status": {
+          "columnName": "payroll_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "DRAFT"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "payrolls"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "payroll"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_payrolls"
+        }
+      }
+    },
     "act_phone_numbers": {
       "tableName": "act_phone_numbers",
       "tableColumns": {
@@ -11701,6 +13160,344 @@ export const dataDictionaryJson = {
         "PLURAL_NAME": {
           "propertyName": "PLURAL_NAME",
           "propertyValue": "product_variants"
+        }
+      }
+    },
+    "act_production_job_products": {
+      "tableName": "act_production_job_products",
+      "tableColumns": {
+        "production_job_product_id": {
+          "columnName": "production_job_product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "production_job_id": {
+          "columnName": "production_job_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Production Job"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Raw Material"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "required_quantity": {
+          "columnName": "required_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Required Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "consumed_quantity": {
+          "columnName": "consumed_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Consumed Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "UOM"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "production_job_products"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "production_job_product"
+        }
+      }
+    },
+    "act_production_jobs": {
+      "tableName": "act_production_jobs",
+      "tableColumns": {
+        "production_job_id": {
+          "columnName": "production_job_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Job Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "production_job_number": {
+          "columnName": "production_job_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Job#"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "production_job_datetime": {
+          "columnName": "production_job_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Job Date/Time"
+            }
+          }
+        },
+        "target_completion_datetime": {
+          "columnName": "target_completion_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Target Completion Date/Time"
+            }
+          }
+        },
+        "start_datetime": {
+          "columnName": "start_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Start Date/Time"
+            }
+          }
+        },
+        "actual_completion_datetime": {
+          "columnName": "actual_completion_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Actual Completion Date/Time"
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Finished Product"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "bom_id": {
+          "columnName": "bom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "BOM"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "planned_quantity": {
+          "columnName": "planned_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Planned Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "produced_quantity": {
+          "columnName": "produced_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Produced Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "production_job_status": {
+          "columnName": "production_job_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "DRAFT"
+            }
+          }
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Finalized?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Order"
+            }
+          }
+        },
+        "production_job_remarks": {
+          "columnName": "production_job_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
+            }
+          }
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Updated Date/Time"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "production_jobs"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "production_job"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_production_jobs"
         }
       }
     },
@@ -15049,6 +16846,218 @@ export const dataDictionaryJson = {
         }
       }
     },
+    "act_purchase_price_list_products": {
+      "tableName": "act_purchase_price_list_products",
+      "tableColumns": {
+        "purchase_price_list_product_id": {
+          "columnName": "purchase_price_list_product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "purchase_price_list_id": {
+          "columnName": "purchase_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Purchase Price List"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Product"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_price_purchase": {
+          "columnName": "product_price_purchase",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Purchase Price"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "discount_percentage": {
+          "columnName": "discount_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Discount%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "purchase_price_list_products"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "purchase_price_list_product"
+        }
+      }
+    },
+    "act_purchase_price_lists": {
+      "tableName": "act_purchase_price_lists",
+      "tableColumns": {
+        "purchase_price_list_id": {
+          "columnName": "purchase_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Price List Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "purchase_price_list_name": {
+          "columnName": "purchase_price_list_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Price List Name"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "discount_percentage": {
+          "columnName": "discount_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Discount%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "is_active": {
+          "columnName": "is_active",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Active?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
+            }
+          }
+        },
+        "purchase_price_list_remarks": {
+          "columnName": "purchase_price_list_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "purchase_price_lists"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "purchase_price_list"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_purchase_price_lists"
+        }
+      }
+    },
     "act_purchase_return_chargeable_services": {
       "tableName": "act_purchase_return_chargeable_services",
       "tableColumns": {
@@ -16597,6 +18606,506 @@ export const dataDictionaryJson = {
         "PLURAL_NAME": {
           "propertyName": "PLURAL_NAME",
           "propertyValue": "purchase_terms"
+        }
+      }
+    },
+    "act_receipt_note_products": {
+      "tableName": "act_receipt_note_products",
+      "tableColumns": {
+        "receipt_note_product_id": {
+          "columnName": "receipt_note_product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "receipt_note_id": {
+          "columnName": "receipt_note_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Receipt Note"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Product"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Description"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "UOM"
+            }
+          }
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Total Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Gross Price"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Final Price"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "RECEIVED"
+            }
+          }
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Batch Code"
+            }
+          }
+        },
+        "expiry_datetime": {
+          "columnName": "expiry_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Expiry Date/Time"
+            }
+          }
+        },
+        "manufacturing_datetime": {
+          "columnName": "manufacturing_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Manufacturing Date/Time"
+            }
+          }
+        },
+        "receipt_note_product_remarks": {
+          "columnName": "receipt_note_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "receipt_note_products"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "receipt_note_product"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_receipt_note_products"
+        }
+      }
+    },
+    "act_receipt_notes": {
+      "tableName": "act_receipt_notes",
+      "tableColumns": {
+        "receipt_note_id": {
+          "columnName": "receipt_note_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Receipt Note Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "supplier_id": {
+          "columnName": "supplier_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Supplier"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "receipt_note_number": {
+          "columnName": "receipt_note_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Receipt#"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "receipt_note_datetime": {
+          "columnName": "receipt_note_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Date/Time"
+            }
+          }
+        },
+        "purchase_order_id": {
+          "columnName": "purchase_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Purchase Order"
+            }
+          }
+        },
+        "supplier_invoice_number": {
+          "columnName": "supplier_invoice_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Supplier Inv#"
+            }
+          }
+        },
+        "supplier_invoice_datetime": {
+          "columnName": "supplier_invoice_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Supplier Inv Date/Time"
+            }
+          }
+        },
+        "taxing_scheme_id": {
+          "columnName": "taxing_scheme_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Taxing Scheme"
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Exchange Rate"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "receipt_note_amount": {
+          "columnName": "receipt_note_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "receipt_note_status": {
+          "columnName": "receipt_note_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "DRAFT"
+            }
+          }
+        },
+        "is_draft": {
+          "columnName": "is_draft",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Draft?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Finalized?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "receipt_note_remarks": {
+          "columnName": "receipt_note_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        },
+        "products_count": {
+          "columnName": "products_count",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Products Count"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "address_id": {
+          "columnName": "address_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Address"
+            }
+          }
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Vehicle Number"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
+            }
+          }
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Updated Date/Time"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "receipt_notes"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "receipt_note"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_receipt_notes"
         }
       }
     },
@@ -20540,6 +23049,1275 @@ export const dataDictionaryJson = {
         "PLURAL_NAME": {
           "propertyName": "PLURAL_NAME",
           "propertyValue": "sale_offers"
+        }
+      }
+    },
+    "act_sale_order_chargeable_services": {
+      "tableName": "act_sale_order_chargeable_services",
+      "tableColumns": {
+        "sale_order_chargeable_service_id": {
+          "columnName": "sale_order_chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Order"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Service"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Description"
+            }
+          }
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "UOM"
+            }
+          }
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Gross Charge"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Final Charge"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Tax Rate"
+            }
+          }
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Tax%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_order_chargeable_services"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_order_chargeable_service"
+        }
+      }
+    },
+    "act_sale_order_expenses": {
+      "tableName": "act_sale_order_expenses",
+      "tableColumns": {
+        "sale_order_expense_id": {
+          "columnName": "sale_order_expense_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Order"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "ledger_account_id": {
+          "columnName": "ledger_account_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Ledger Account"
+            }
+          }
+        },
+        "expense_name": {
+          "columnName": "expense_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Expense Name"
+            }
+          }
+        },
+        "expense_amount": {
+          "columnName": "expense_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Tax Rate"
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_order_expenses"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_order_expense"
+        }
+      }
+    },
+    "act_sale_order_payments": {
+      "tableName": "act_sale_order_payments",
+      "tableColumns": {
+        "sale_order_payment_id": {
+          "columnName": "sale_order_payment_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Order"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "payment_method_id": {
+          "columnName": "payment_method_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payment Method"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "payment_amount": {
+          "columnName": "payment_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "payment_datetime": {
+          "columnName": "payment_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payment Date/Time"
+            }
+          }
+        },
+        "payment_remarks": {
+          "columnName": "payment_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_order_payments"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_order_payment"
+        }
+      }
+    },
+    "act_sale_order_products": {
+      "tableName": "act_sale_order_products",
+      "tableColumns": {
+        "sale_order_product_id": {
+          "columnName": "sale_order_product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Order Product Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Order"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Product"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Description"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "UOM"
+            }
+          }
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Total Quantity"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Gross Price"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Final Price"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_price_mrp": {
+          "columnName": "product_price_mrp",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "MRP"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "TD%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "CD%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Rebate%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Tax Rate"
+            }
+          }
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Tax%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Exchange Rate"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Index"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "PENDING"
+            }
+          }
+        },
+        "sale_order_product_remarks": {
+          "columnName": "sale_order_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Batch Code"
+            }
+          }
+        },
+        "expiry_datetime": {
+          "columnName": "expiry_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Expiry Date/Time"
+            }
+          }
+        },
+        "manufacturing_datetime": {
+          "columnName": "manufacturing_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Manufacturing Date/Time"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "ORDER_BY": {
+          "propertyName": "ORDER_BY",
+          "propertyValue": "display_index"
+        },
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_order_products"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_order_product"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_sale_order_products"
+        }
+      }
+    },
+    "act_sale_orders": {
+      "tableName": "act_sale_orders",
+      "tableColumns": {
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Customer"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Order Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_number": {
+          "columnName": "sale_order_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Order#"
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_datetime": {
+          "columnName": "sale_order_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Order Date/Time"
+            }
+          }
+        },
+        "expected_delivery_datetime": {
+          "columnName": "expected_delivery_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Expected Delivery Date/Time"
+            }
+          }
+        },
+        "sale_term_id": {
+          "columnName": "sale_term_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Terms"
+            }
+          }
+        },
+        "taxing_scheme_id": {
+          "columnName": "taxing_scheme_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Taxing Scheme"
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Exchange Rate"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_order_amount": {
+          "columnName": "sale_order_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Amount"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "sale_order_status": {
+          "columnName": "sale_order_status",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Status"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "DRAFT"
+            }
+          }
+        },
+        "is_draft": {
+          "columnName": "is_draft",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Draft?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Finalized?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "sale_order_remarks": {
+          "columnName": "sale_order_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        },
+        "products_count": {
+          "columnName": "products_count",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Products Count"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "chargeable_services_count": {
+          "columnName": "chargeable_services_count",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Services Count"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "expenses_count": {
+          "columnName": "expenses_count",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Expenses Count"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "payments_count": {
+          "columnName": "payments_count",
+          "columnType": "INTEGER",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payments Count"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "address_id": {
+          "columnName": "address_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Address"
+            }
+          }
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Vehicle Number"
+            }
+          }
+        },
+        "payment_methods_used": {
+          "columnName": "payment_methods_used",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Payment Methods Used"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
+            }
+          }
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Updated Date/Time"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_orders"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_order"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_sale_orders"
+        }
+      }
+    },
+    "act_sale_price_list_products": {
+      "tableName": "act_sale_price_list_products",
+      "tableColumns": {
+        "sale_price_list_product_id": {
+          "columnName": "sale_price_list_product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_price_list_id": {
+          "columnName": "sale_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Price List"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Product"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "product_price_sale": {
+          "columnName": "product_price_sale",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Sale Price"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "discount_percentage": {
+          "columnName": "discount_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Discount%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_price_list_products"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_price_list_product"
+        }
+      }
+    },
+    "act_sale_price_lists": {
+      "tableName": "act_sale_price_lists",
+      "tableColumns": {
+        "sale_price_list_id": {
+          "columnName": "sale_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Price List Id"
+            },
+            "PRIMARY_KEY": {
+              "propertyName": "PRIMARY_KEY",
+              "propertyValue": true
+            }
+          }
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Accountee"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            }
+          }
+        },
+        "sale_price_list_name": {
+          "columnName": "sale_price_list_name",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Price List Name"
+            },
+            "REQUIRED": {
+              "propertyName": "REQUIRED",
+              "propertyValue": true
+            },
+            "USE_FOR_ROW_LIKE_FILTER": {
+              "propertyName": "USE_FOR_ROW_LIKE_FILTER",
+              "propertyValue": true
+            }
+          }
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Currency"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "INR"
+            }
+          }
+        },
+        "discount_percentage": {
+          "columnName": "discount_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Discount%"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "0"
+            }
+          }
+        },
+        "is_active": {
+          "columnName": "is_active",
+          "columnType": "YES_NO",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Is Active?"
+            },
+            "DEFAULT_VALUE": {
+              "propertyName": "DEFAULT_VALUE",
+              "propertyValue": "1"
+            }
+          }
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Created Date/Time"
+            }
+          }
+        },
+        "sale_price_list_remarks": {
+          "columnName": "sale_price_list_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Remarks"
+            }
+          }
+        }
+      },
+      "tableProperties": {
+        "PLURAL_NAME": {
+          "propertyName": "PLURAL_NAME",
+          "propertyValue": "sale_price_lists"
+        },
+        "SINGULAR_NAME": {
+          "propertyName": "SINGULAR_NAME",
+          "propertyValue": "sale_price_list"
+        },
+        "SQL_VIEW_NAME": {
+          "propertyName": "SQL_VIEW_NAME",
+          "propertyValue": "act_vw_sale_price_lists"
         }
       }
     },
@@ -28385,6 +32163,16 @@ export const dataDictionaryJson = {
               "propertyValue": "Party"
             }
           }
+        },
+        "purchase_price_list_id": {
+          "columnName": "purchase_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {
+            "COLUMN_TITLE": {
+              "propertyName": "COLUMN_TITLE",
+              "propertyValue": "Purchase Price List"
+            }
+          }
         }
       },
       "tableProperties": {
@@ -30724,6 +34512,124 @@ export const dataDictionaryJson = {
       },
       "viewQuery": "SELECT * FROM act_assets"
     },
+    "act_vw_boms": {
+      "viewName": "act_vw_boms",
+      "viewColumns": {
+        "bom_id": {
+          "columnName": "bom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "bom_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "bom_name": {
+          "columnName": "bom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "bom_name"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "product_sku": {
+          "columnName": "product_sku",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "product_sku"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_product_uoms",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "estimated_duration_minutes": {
+          "columnName": "estimated_duration_minutes",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "estimated_duration_minutes"
+        },
+        "is_active": {
+          "columnName": "is_active",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "is_active"
+        },
+        "bom_remarks": {
+          "columnName": "bom_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "bom_remarks"
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "created_datetime"
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "updated_datetime"
+        }
+      },
+      "viewQuery": "SELECT\n    act_vw_products.product_name,\n    act_vw_products.product_sku,\n    act_product_uoms.product_uom_name,\n    act_boms.*\nFROM act_boms\nLEFT JOIN act_vw_products ON act_boms.product_id = act_vw_products.product_id\nLEFT JOIN act_product_uoms ON act_boms.product_uom_id = act_product_uoms.product_uom_id"
+    },
     "act_vw_chargeable_service_categories": {
       "viewName": "act_vw_chargeable_service_categories",
       "viewColumns": {
@@ -31408,7 +35314,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "chargeable_service_uom_quantity"
         }
       },
-      "viewQuery": "SELECT act_chargeable_service_purchase_details.*,\nact_chargeable_service_uoms.chargeable_service_uom_name AS purchase_uom_name,\nact_chargeable_service_uoms.chargeable_service_uom_quantity AS purchase_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY chargeable_service_id ORDER BY chargeable_service_purchase_detail_id ) AS rn FROM act_chargeable_service_purchase_details WHERE is_active = 1 ) WHERE rn = 1) AS act_chargeable_service_purchase_details \nLEFT JOIN act_chargeable_service_uoms ON act_chargeable_service_purchase_details.purchase_uom_id= act_chargeable_service_uoms.chargeable_service_uom_id"
+      "viewQuery": "SELECT act_chargeable_service_purchase_details.*,\nact_chargeable_service_uoms.chargeable_service_uom_name AS purchase_uom_name,\nact_chargeable_service_uoms.chargeable_service_uom_quantity AS purchase_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY chargeable_service_id ORDER BY chargeable_service_purchase_detail_id ) AS rn FROM act_chargeable_service_purchase_details WHERE is_active = 1 ) AS t WHERE rn = 1) AS act_chargeable_service_purchase_details \nLEFT JOIN act_chargeable_service_uoms ON act_chargeable_service_purchase_details.purchase_uom_id= act_chargeable_service_uoms.chargeable_service_uom_id"
     },
     "act_vw_current_chargeable_service_sale_details": {
       "viewName": "act_vw_current_chargeable_service_sale_details",
@@ -31502,7 +35408,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "chargeable_service_uom_quantity"
         }
       },
-      "viewQuery": "SELECT act_chargeable_service_sale_details.*,\nact_chargeable_service_uoms.chargeable_service_uom_name AS sale_uom_name,\nact_chargeable_service_uoms.chargeable_service_uom_quantity AS sale_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY chargeable_service_id ORDER BY chargeable_service_sale_detail_id ) AS rn FROM act_chargeable_service_sale_details WHERE is_active = 1 ) WHERE rn = 1) AS act_chargeable_service_sale_details\nLEFT JOIN act_chargeable_service_uoms ON act_chargeable_service_sale_details.sale_uom_id= act_chargeable_service_uoms.chargeable_service_uom_id"
+      "viewQuery": "SELECT act_chargeable_service_sale_details.*,\nact_chargeable_service_uoms.chargeable_service_uom_name AS sale_uom_name,\nact_chargeable_service_uoms.chargeable_service_uom_quantity AS sale_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY chargeable_service_id ORDER BY chargeable_service_sale_detail_id ) AS rn FROM act_chargeable_service_sale_details WHERE is_active = 1 ) AS t WHERE rn = 1) AS act_chargeable_service_sale_details\nLEFT JOIN act_chargeable_service_uoms ON act_chargeable_service_sale_details.sale_uom_id= act_chargeable_service_uoms.chargeable_service_uom_id"
     },
     "act_vw_current_product_barcodes": {
       "viewName": "act_vw_current_product_barcodes",
@@ -31800,7 +35706,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "product_uom_quantity"
         }
       },
-      "viewQuery": "SELECT act_product_purchase_details.*,\nact_product_uoms.product_uom_name AS purchase_uom_name,\nact_product_uoms.product_uom_quantity AS purchase_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY product_purchase_detail_id ) AS rn FROM act_product_purchase_details WHERE is_active = 1 ) WHERE rn = 1) AS act_product_purchase_details \nLEFT JOIN act_product_uoms ON act_product_purchase_details.purchase_uom_id= act_product_uoms.product_uom_id"
+      "viewQuery": "SELECT act_product_purchase_details.*,\nact_product_uoms.product_uom_name AS purchase_uom_name,\nact_product_uoms.product_uom_quantity AS purchase_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY product_purchase_detail_id ) AS rn FROM act_product_purchase_details WHERE is_active = 1 ) AS t WHERE rn = 1) AS act_product_purchase_details \nLEFT JOIN act_product_uoms ON act_product_purchase_details.purchase_uom_id= act_product_uoms.product_uom_id"
     },
     "act_vw_current_product_sale_details": {
       "viewName": "act_vw_current_product_sale_details",
@@ -31894,7 +35800,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "product_uom_quantity"
         }
       },
-      "viewQuery": "SELECT act_product_sale_details.*,\nact_product_uoms.product_uom_name AS sale_uom_name,\nact_product_uoms.product_uom_quantity AS sale_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY product_sale_detail_id ) AS rn FROM act_product_sale_details WHERE is_active = 1 ) WHERE rn = 1) AS act_product_sale_details\nLEFT JOIN act_product_uoms ON act_product_sale_details.sale_uom_id= act_product_uoms.product_uom_id"
+      "viewQuery": "SELECT act_product_sale_details.*,\nact_product_uoms.product_uom_name AS sale_uom_name,\nact_product_uoms.product_uom_quantity AS sale_uom_quantity\n FROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY product_sale_detail_id ) AS rn FROM act_product_sale_details WHERE is_active = 1 ) AS t WHERE rn = 1) AS act_product_sale_details\nLEFT JOIN act_product_uoms ON act_product_sale_details.sale_uom_id= act_product_uoms.product_uom_id"
     },
     "act_vw_current_product_stock_details": {
       "viewName": "act_vw_current_product_stock_details",
@@ -32020,7 +35926,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "product_uom_quantity"
         }
       },
-      "viewQuery": "SELECT act_product_stock_details.*,\nact_product_uoms.product_uom_name AS stock_uom_name,\nact_product_uoms.product_uom_quantity AS stock_uom_quantity\nFROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY product_stock_detail_id ) AS rn FROM act_product_stock_details WHERE is_current = 1 ) WHERE rn = 1) AS act_product_stock_details \nLEFT JOIN act_product_uoms ON act_product_stock_details.stock_uom_id = act_product_uoms.product_uom_id"
+      "viewQuery": "SELECT act_product_stock_details.*,\nact_product_uoms.product_uom_name AS stock_uom_name,\nact_product_uoms.product_uom_quantity AS stock_uom_quantity\nFROM (SELECT * FROM (SELECT *,ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY product_stock_detail_id ) AS rn FROM act_product_stock_details WHERE is_current = 1 ) AS t WHERE rn = 1) AS act_product_stock_details \nLEFT JOIN act_product_uoms ON act_product_stock_details.stock_uom_id = act_product_uoms.product_uom_id"
     },
     "act_vw_customer_chargeable_services_summary": {
       "viewName": "act_vw_customer_chargeable_services_summary",
@@ -32128,6 +36034,474 @@ export const dataDictionaryJson = {
       },
       "viewQuery": "SELECT \nSUM(chargeable_service_total_quantity) AS total_quantity,\nSUM(chargeable_service_amount) AS total_amount,\nCOUNT(act_sale_invoices.sale_invoice_id) AS invoices_count,\nMAX(act_sale_invoices.sale_invoice_datetime) AS last_transaction_time,\nact_chargeable_services.chargeable_service_name, act_chargeable_services.chargeable_service_id, act_chargeable_services.chargeable_service_code, \nact_customers.customer_id,act_customers.party_id,act_parties.party_name\nFROM act_sale_invoice_chargeable_services \nLEFT JOIN act_sale_invoices ON act_sale_invoice_chargeable_services.sale_invoice_id = act_sale_invoices.sale_invoice_id\nLEFT JOIN act_chargeable_services ON act_sale_invoice_chargeable_services.chargeable_service_id = act_chargeable_services.chargeable_service_id\nLEFT JOIN act_customers ON act_sale_invoices.customer_id = act_customers.customer_id \nLEFT JOIN act_parties ON act_customers.party_id = act_parties.party_id \nWHERE act_sale_invoices.customer_id IS NOT NULL\nGROUP BY act_chargeable_services.chargeable_service_id"
     },
+    "act_vw_customer_delivery_note_chargeable_services": {
+      "viewName": "act_vw_customer_delivery_note_chargeable_services",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "delivery_note_datetime": {
+          "columnName": "delivery_note_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "delivery_note_datetime"
+        },
+        "delivery_note_number": {
+          "columnName": "delivery_note_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "delivery_note_number"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "chargeable_service_name": {
+          "columnName": "chargeable_service_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_name"
+        },
+        "chargeable_service_uom_name": {
+          "columnName": "chargeable_service_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_name"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_total_quantity": {
+          "columnName": "chargeable_service_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_total_quantity"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "delivery_note_chargeable_service_id": {
+          "columnName": "delivery_note_chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "delivery_note_chargeable_service_id"
+        },
+        "delivery_note_id": {
+          "columnName": "delivery_note_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "delivery_note_id"
+        },
+        "chargeable_service_status": {
+          "columnName": "chargeable_service_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_status"
+        },
+        "delivery_note_chargeable_service_remarks": {
+          "columnName": "delivery_note_chargeable_service_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "delivery_note_chargeable_service_remarks"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "chargeable_service_charge_standard": {
+          "columnName": "chargeable_service_charge_standard",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_standard"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_chargeable_services",
+          "columnSourceOriginalColumn": "tax_amount"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_delivery_notes.customer_category,\nact_vw_delivery_notes.party_name,\nact_vw_delivery_notes.party_id,\nact_vw_delivery_notes.legal_identifier,\nact_vw_delivery_notes.customer_id,\nact_vw_delivery_notes.delivery_note_datetime,\nact_vw_delivery_notes.delivery_note_number,\nact_vw_delivery_note_chargeable_services.* FROM act_vw_delivery_note_chargeable_services \nLEFT JOIN act_vw_delivery_notes ON act_vw_delivery_notes.delivery_note_id = act_vw_delivery_note_chargeable_services.delivery_note_id"
+    },
+    "act_vw_customer_delivery_note_products": {
+      "viewName": "act_vw_customer_delivery_note_products",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "delivery_note_datetime": {
+          "columnName": "delivery_note_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "delivery_note_datetime"
+        },
+        "delivery_note_number": {
+          "columnName": "delivery_note_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_notes",
+          "columnSourceOriginalColumn": "delivery_note_number"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "sale_invoice_product_id": {
+          "columnName": "sale_invoice_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "sale_invoice_product_id"
+        },
+        "delivery_note_id": {
+          "columnName": "delivery_note_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "delivery_note_id"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "delivery_note_product_id": {
+          "columnName": "delivery_note_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "delivery_note_product_id"
+        },
+        "delivery_note_product_remarks": {
+          "columnName": "delivery_note_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_delivery_note_products",
+          "columnSourceOriginalColumn": "delivery_note_product_remarks"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_delivery_notes.customer_category,\nact_vw_delivery_notes.party_name,\nact_vw_delivery_notes.party_id,\nact_vw_delivery_notes.legal_identifier,\nact_vw_delivery_notes.customer_id,\nact_vw_delivery_notes.delivery_note_datetime,\nact_vw_delivery_notes.delivery_note_number,\nact_vw_delivery_note_products.* FROM act_vw_delivery_note_products \nLEFT JOIN act_vw_delivery_notes ON act_vw_delivery_notes.delivery_note_id = act_vw_delivery_note_products.delivery_note_id"
+    },
     "act_vw_customer_products_summary": {
       "viewName": "act_vw_customer_products_summary",
       "viewColumns": {
@@ -32233,6 +36607,2342 @@ export const dataDictionaryJson = {
         }
       },
       "viewQuery": "SELECT \nSUM(product_total_quantity) AS total_quantity,\nSUM(product_amount) AS total_amount,\nCOUNT(act_sale_invoices.sale_invoice_id) AS invoices_count,\nMAX(act_sale_invoices.sale_invoice_datetime) AS last_transaction_time,\nact_products.product_name, act_products.product_id, act_products.product_sku, \nact_customers.customer_id,act_customers.party_id,act_parties.party_name\nFROM act_sale_invoice_products \nLEFT JOIN act_sale_invoices ON act_sale_invoice_products.sale_invoice_id = act_sale_invoices.sale_invoice_id\nLEFT JOIN act_products ON act_sale_invoice_products.product_id = act_products.product_id\nLEFT JOIN act_customers ON act_sale_invoices.customer_id = act_customers.customer_id \nLEFT JOIN act_parties ON act_customers.party_id = act_parties.party_id \nWHERE act_sale_invoices.customer_id IS NOT NULL\nGROUP BY act_products.product_id"
+    },
+    "act_vw_customer_sale_invoice_chargeable_services": {
+      "viewName": "act_vw_customer_sale_invoice_chargeable_services",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_invoice_amount": {
+          "columnName": "sale_invoice_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "sale_invoice_amount"
+        },
+        "sale_invoice_datetime": {
+          "columnName": "sale_invoice_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "sale_invoice_datetime"
+        },
+        "sale_invoice_number": {
+          "columnName": "sale_invoice_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "sale_invoice_number"
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "vehicle_number"
+        },
+        "chargeable_service_uom_quantity": {
+          "columnName": "chargeable_service_uom_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_quantity"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_amount"
+        },
+        "chargeable_service_name": {
+          "columnName": "chargeable_service_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "chargeable_service_uom_name": {
+          "columnName": "chargeable_service_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_name"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_total_quantity": {
+          "columnName": "chargeable_service_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_total_quantity"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "sale_invoice_chargeable_service_id": {
+          "columnName": "sale_invoice_chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "sale_invoice_chargeable_service_id"
+        },
+        "sale_invoice_id": {
+          "columnName": "sale_invoice_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "sale_invoice_id"
+        },
+        "chargeable_service_status": {
+          "columnName": "chargeable_service_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "chargeable_service_charge_standard": {
+          "columnName": "chargeable_service_charge_standard",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_standard"
+        },
+        "sale_invoice_chargeable_service_remarks": {
+          "columnName": "sale_invoice_chargeable_service_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "sale_invoice_chargeable_service_remarks"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_sale_invoices.customer_category,\nact_vw_sale_invoices.party_name,\nact_vw_sale_invoices.party_id,\nact_vw_sale_invoices.legal_identifier,\nact_vw_sale_invoices.customer_id,\nact_vw_sale_invoices.sale_invoice_amount,\nact_vw_sale_invoices.sale_invoice_datetime,\nact_vw_sale_invoices.sale_invoice_number,\nact_vw_sale_invoices.vehicle_number,\nact_vw_sale_invoice_chargeable_services.* FROM act_vw_sale_invoice_chargeable_services\nLEFT JOIN act_vw_sale_invoices ON act_vw_sale_invoices.sale_invoice_id = act_vw_sale_invoice_chargeable_services.sale_invoice_id"
+    },
+    "act_vw_customer_sale_invoice_products": {
+      "viewName": "act_vw_customer_sale_invoice_products",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_invoice_amount": {
+          "columnName": "sale_invoice_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "sale_invoice_amount"
+        },
+        "sale_invoice_datetime": {
+          "columnName": "sale_invoice_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "sale_invoice_datetime"
+        },
+        "sale_invoice_number": {
+          "columnName": "sale_invoice_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "sale_invoice_number"
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoices",
+          "columnSourceOriginalColumn": "vehicle_number"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "tax_amount"
+        },
+        "rounding_amount": {
+          "columnName": "rounding_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "rounding_amount"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "inventory_tracking_id": {
+          "columnName": "inventory_tracking_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "inventory_tracking_id"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "sale_invoice_id": {
+          "columnName": "sale_invoice_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "sale_invoice_id"
+        },
+        "sale_invoice_product_id": {
+          "columnName": "sale_invoice_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "sale_invoice_product_id"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "product_price_mrp": {
+          "columnName": "product_price_mrp",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_price_mrp"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "sale_invoice_product_remarks": {
+          "columnName": "sale_invoice_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "sale_invoice_product_remarks"
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "product_batch_code"
+        },
+        "expiry_time": {
+          "columnName": "expiry_time",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "expiry_time"
+        },
+        "manufacturing_time": {
+          "columnName": "manufacturing_time",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_invoice_products",
+          "columnSourceOriginalColumn": "manufacturing_time"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_sale_invoices.customer_category,\nact_vw_sale_invoices.party_name,\nact_vw_sale_invoices.party_id,\nact_vw_sale_invoices.legal_identifier,\nact_vw_sale_invoices.customer_id,\nact_vw_sale_invoices.sale_invoice_amount,\nact_vw_sale_invoices.sale_invoice_datetime,\nact_vw_sale_invoices.sale_invoice_number,\nact_vw_sale_invoices.vehicle_number,\nact_vw_sale_invoice_products.* FROM act_vw_sale_invoice_products\nLEFT JOIN act_vw_sale_invoices ON act_vw_sale_invoices.sale_invoice_id = act_vw_sale_invoice_products.sale_invoice_id"
+    },
+    "act_vw_customer_sale_order_chargeable_services": {
+      "viewName": "act_vw_customer_sale_order_chargeable_services",
+      "viewColumns": {
+        "sale_order_chargeable_service_id": {
+          "columnName": "sale_order_chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "sale_order_chargeable_service_id"
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "sale_order_id"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        }
+      },
+      "viewQuery": "SELECT act_sale_order_chargeable_services.* FROM act_sale_order_chargeable_services"
+    },
+    "act_vw_customer_sale_order_products": {
+      "viewName": "act_vw_customer_sale_order_products",
+      "viewColumns": {
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "sale_order_product_remarks": {
+          "columnName": "sale_order_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "sale_order_product_remarks"
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_batch_code"
+        },
+        "expiry_datetime": {
+          "columnName": "expiry_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "expiry_datetime"
+        },
+        "manufacturing_datetime": {
+          "columnName": "manufacturing_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "manufacturing_datetime"
+        },
+        "sale_order_product_id": {
+          "columnName": "sale_order_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "sale_order_product_id"
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "sale_order_id"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_price_mrp": {
+          "columnName": "product_price_mrp",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_price_mrp"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_order_products",
+          "columnSourceOriginalColumn": "display_index"
+        }
+      },
+      "viewQuery": "SELECT act_vw_sale_order_products.* FROM act_vw_sale_order_products"
+    },
+    "act_vw_customer_sale_quotation_chargeable_services": {
+      "viewName": "act_vw_customer_sale_quotation_chargeable_services",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_quotation_amount": {
+          "columnName": "sale_quotation_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "sale_quotation_amount"
+        },
+        "sale_quotation_datetime": {
+          "columnName": "sale_quotation_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "sale_quotation_datetime"
+        },
+        "sale_quotation_number": {
+          "columnName": "sale_quotation_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "sale_quotation_number"
+        },
+        "chargeable_service_name": {
+          "columnName": "chargeable_service_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "chargeable_service_uom_name": {
+          "columnName": "chargeable_service_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_name"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_total_quantity": {
+          "columnName": "chargeable_service_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_total_quantity"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "sale_quotation_chargeable_service_id": {
+          "columnName": "sale_quotation_chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "sale_quotation_chargeable_service_id"
+        },
+        "sale_quotation_id": {
+          "columnName": "sale_quotation_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "sale_quotation_id"
+        },
+        "chargeable_service_status": {
+          "columnName": "chargeable_service_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "sale_quotation_chargeable_service_remarks": {
+          "columnName": "sale_quotation_chargeable_service_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "sale_quotation_chargeable_service_remarks"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "chargeable_service_charge_standard": {
+          "columnName": "chargeable_service_charge_standard",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_standard"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_chargeable_services",
+          "columnSourceOriginalColumn": "tax_amount"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_sale_quotations.customer_category,\nact_vw_sale_quotations.party_name,\nact_vw_sale_quotations.party_id,\nact_vw_sale_quotations.legal_identifier,\nact_vw_sale_quotations.customer_id,\nact_vw_sale_quotations.sale_quotation_amount,\nact_vw_sale_quotations.sale_quotation_datetime,\nact_vw_sale_quotations.sale_quotation_number,\nact_vw_sale_quotation_chargeable_services.* FROM act_vw_sale_quotation_chargeable_services\nLEFT JOIN act_vw_sale_quotations ON act_vw_sale_quotations.sale_quotation_id = act_vw_sale_quotation_chargeable_services.sale_quotation_id"
+    },
+    "act_vw_customer_sale_quotation_products": {
+      "viewName": "act_vw_customer_sale_quotation_products",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_quotation_amount": {
+          "columnName": "sale_quotation_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "sale_quotation_amount"
+        },
+        "sale_quotation_datetime": {
+          "columnName": "sale_quotation_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "sale_quotation_datetime"
+        },
+        "sale_quotation_number": {
+          "columnName": "sale_quotation_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotations",
+          "columnSourceOriginalColumn": "sale_quotation_number"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "sale_quotation_id": {
+          "columnName": "sale_quotation_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "sale_quotation_id"
+        },
+        "sale_quotation_product_id": {
+          "columnName": "sale_quotation_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "sale_quotation_product_id"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "sale_quotation_product_remarks": {
+          "columnName": "sale_quotation_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "sale_quotation_product_remarks"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "product_price_mrp": {
+          "columnName": "product_price_mrp",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_price_mrp"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "tax_amount"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_quotation_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_sale_quotations.customer_category,\nact_vw_sale_quotations.party_name,\nact_vw_sale_quotations.party_id,\nact_vw_sale_quotations.legal_identifier,\nact_vw_sale_quotations.customer_id,\nact_vw_sale_quotations.sale_quotation_amount,\nact_vw_sale_quotations.sale_quotation_datetime,\nact_vw_sale_quotations.sale_quotation_number,\nact_vw_sale_quotation_products.* FROM act_vw_sale_quotation_products \nLEFT JOIN act_vw_sale_quotations ON act_vw_sale_quotations.sale_quotation_id = act_vw_sale_quotation_products.sale_quotation_id"
+    },
+    "act_vw_customer_sale_return_chargeable_services": {
+      "viewName": "act_vw_customer_sale_return_chargeable_services",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_return_amount": {
+          "columnName": "sale_return_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "sale_return_amount"
+        },
+        "sale_return_datetime": {
+          "columnName": "sale_return_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "sale_return_datetime"
+        },
+        "sale_return_number": {
+          "columnName": "sale_return_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "sale_return_number"
+        },
+        "chargeable_service_name": {
+          "columnName": "chargeable_service_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "chargeable_service_uom_name": {
+          "columnName": "chargeable_service_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_name"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_total_quantity": {
+          "columnName": "chargeable_service_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_total_quantity"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "sale_return_chargeable_service_id": {
+          "columnName": "sale_return_chargeable_service_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "sale_return_chargeable_service_id"
+        },
+        "sale_return_id": {
+          "columnName": "sale_return_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "sale_return_id"
+        },
+        "chargeable_service_status": {
+          "columnName": "chargeable_service_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "sale_return_chargeable_service_remarks": {
+          "columnName": "sale_return_chargeable_service_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "sale_return_chargeable_service_remarks"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "chargeable_service_charge_standard": {
+          "columnName": "chargeable_service_charge_standard",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_standard"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_amount"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_sale_returns.customer_category,\nact_vw_sale_returns.party_name,\nact_vw_sale_returns.party_id,\nact_vw_sale_returns.legal_identifier,\nact_vw_sale_returns.customer_id,\nact_vw_sale_returns.sale_return_amount,\nact_vw_sale_returns.sale_return_datetime,\nact_vw_sale_returns.sale_return_number,\nact_vw_sale_return_chargeable_services.* FROM act_vw_sale_return_chargeable_services \nLEFT JOIN act_vw_sale_returns ON act_vw_sale_returns.sale_return_id = act_vw_sale_return_chargeable_services.sale_return_id"
+    },
+    "act_vw_customer_sale_return_products": {
+      "viewName": "act_vw_customer_sale_return_products",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_return_amount": {
+          "columnName": "sale_return_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "sale_return_amount"
+        },
+        "sale_return_datetime": {
+          "columnName": "sale_return_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "sale_return_datetime"
+        },
+        "sale_return_number": {
+          "columnName": "sale_return_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_returns",
+          "columnSourceOriginalColumn": "sale_return_number"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "inventory_tracking_id": {
+          "columnName": "inventory_tracking_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "inventory_tracking_id"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "sale_return_id": {
+          "columnName": "sale_return_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "sale_return_id"
+        },
+        "sale_return_product_id": {
+          "columnName": "sale_return_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "sale_return_product_id"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "sale_return_product_remarks": {
+          "columnName": "sale_return_product_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "sale_return_product_remarks"
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_batch_code"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "rounding_amount": {
+          "columnName": "rounding_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "rounding_amount"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_sale_return_products",
+          "columnSourceOriginalColumn": "tax_amount"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_sale_returns.customer_category,\nact_vw_sale_returns.party_name,\nact_vw_sale_returns.party_id,\nact_vw_sale_returns.legal_identifier,\nact_vw_sale_returns.customer_id,\nact_vw_sale_returns.sale_return_amount,\nact_vw_sale_returns.sale_return_datetime,\nact_vw_sale_returns.sale_return_number,\nact_vw_sale_return_products.* FROM act_vw_sale_return_products\nLEFT JOIN act_vw_sale_returns ON act_vw_sale_returns.sale_return_id = act_vw_sale_return_products.sale_return_id"
     },
     "act_vw_customers": {
       "viewName": "act_vw_customers",
@@ -33231,7 +39941,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "delivery_note_product_remarks"
         }
       },
-      "viewQuery": "SELECT\n    COALESCE(dnp.product_quantity, 0) AS product_quantity,\n\n    act_products.product_name,\n    act_products.hsn_code,\n    act_product_uoms.product_uom_name,\n\n    dnp.*\n\nFROM act_delivery_note_products dnp\nLEFT JOIN act_products\n    ON dnp.product_id = act_products.product_id\nLEFT JOIN act_product_uoms\n    ON dnp.product_uom_id = act_product_uoms.product_uom_id;"
+      "viewQuery": "SELECT\n    act_products.product_name,\n    act_products.hsn_code,\n    act_product_uoms.product_uom_name,\n\n    dnp.*\n\nFROM act_delivery_note_products dnp\nLEFT JOIN act_products\n    ON dnp.product_id = act_products.product_id\nLEFT JOIN act_product_uoms\n    ON dnp.product_uom_id = act_product_uoms.product_uom_id;"
     },
     "act_vw_delivery_note_summary": {
       "viewName": "act_vw_delivery_note_summary",
@@ -35703,6 +42413,290 @@ export const dataDictionaryJson = {
       },
       "viewQuery": "SELECT act_ledger_accounts.ledger_account_name,act_ledger_accounts.reflecting_statement,act_ledger_accounts.ledger_account_balance,\n(CASE WHEN act_payment_methods.payment_method_image_media_id IS NOT NULL THEN json_object('media_path', media_path,'media_details', media_details) ELSE NULL END) AS payment_method_image_media,act_payment_methods.* FROM act_payment_methods LEFT JOIN act_ledger_accounts ON act_payment_methods.ledger_account_id = act_ledger_accounts.ledger_account_id LEFT JOIN act_medias ON act_payment_methods.payment_method_image_media_id = act_medias.media_id"
     },
+    "act_vw_payroll_items": {
+      "viewName": "act_vw_payroll_items",
+      "viewColumns": {
+        "payroll_item_id": {
+          "columnName": "payroll_item_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "payroll_item_id"
+        },
+        "payroll_id": {
+          "columnName": "payroll_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "payroll_id"
+        },
+        "employee_id": {
+          "columnName": "employee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "employee_id"
+        },
+        "employee_name": {
+          "columnName": "employee_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_employees",
+          "columnSourceOriginalColumn": "employee_name"
+        },
+        "employee_code": {
+          "columnName": "employee_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_employees",
+          "columnSourceOriginalColumn": "employee_code"
+        },
+        "department": {
+          "columnName": "department",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_employees",
+          "columnSourceOriginalColumn": "department"
+        },
+        "designation": {
+          "columnName": "designation",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_employees",
+          "columnSourceOriginalColumn": "designation"
+        },
+        "salary_frequency": {
+          "columnName": "salary_frequency",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "salary_frequency"
+        },
+        "base_rate": {
+          "columnName": "base_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "base_rate"
+        },
+        "present_days": {
+          "columnName": "present_days",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "present_days"
+        },
+        "absent_days": {
+          "columnName": "absent_days",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "absent_days"
+        },
+        "total_hours_worked": {
+          "columnName": "total_hours_worked",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "total_hours_worked"
+        },
+        "earned_basic": {
+          "columnName": "earned_basic",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "earned_basic"
+        },
+        "bonus_amount": {
+          "columnName": "bonus_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "bonus_amount"
+        },
+        "loan_deduction_amount": {
+          "columnName": "loan_deduction_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "loan_deduction_amount"
+        },
+        "other_deductions": {
+          "columnName": "other_deductions",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "other_deductions"
+        },
+        "net_salary": {
+          "columnName": "net_salary",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "net_salary"
+        },
+        "payment_method_id": {
+          "columnName": "payment_method_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "payment_method_id"
+        },
+        "payment_method_name": {
+          "columnName": "payment_method_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payment_methods",
+          "columnSourceOriginalColumn": "payment_method_name"
+        },
+        "disbursement_datetime": {
+          "columnName": "disbursement_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "disbursement_datetime"
+        },
+        "payroll_item_remarks": {
+          "columnName": "payroll_item_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payroll_items",
+          "columnSourceOriginalColumn": "payroll_item_remarks"
+        }
+      },
+      "viewQuery": "SELECT\n    act_employees.employee_name,\n    act_employees.employee_code,\n    act_employees.department,\n    act_employees.designation,\n    act_payment_methods.payment_method_name,\n    pi.*\nFROM act_payroll_items pi\nLEFT JOIN act_employees ON pi.employee_id = act_employees.employee_id\nLEFT JOIN act_payment_methods ON pi.payment_method_id = act_payment_methods.payment_method_id"
+    },
+    "act_vw_payrolls": {
+      "viewName": "act_vw_payrolls",
+      "viewColumns": {
+        "payroll_id": {
+          "columnName": "payroll_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "payroll_number": {
+          "columnName": "payroll_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_number"
+        },
+        "payroll_month": {
+          "columnName": "payroll_month",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_month"
+        },
+        "payroll_year": {
+          "columnName": "payroll_year",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_year"
+        },
+        "period_start_datetime": {
+          "columnName": "period_start_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "period_start_datetime"
+        },
+        "period_end_datetime": {
+          "columnName": "period_end_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "period_end_datetime"
+        },
+        "payroll_datetime": {
+          "columnName": "payroll_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_datetime"
+        },
+        "total_working_days": {
+          "columnName": "total_working_days",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "total_working_days"
+        },
+        "payroll_amount": {
+          "columnName": "payroll_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_amount"
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "is_finalized"
+        },
+        "payroll_status": {
+          "columnName": "payroll_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_payrolls",
+          "columnSourceOriginalColumn": "payroll_status"
+        },
+        "employees_count": {
+          "columnName": "employees_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        }
+      },
+      "viewQuery": "SELECT\n    IFNULL(items.employees_count, 0) AS employees_count,\n    act_payrolls.*\nFROM act_payrolls\nLEFT JOIN (\n    SELECT payroll_id, COUNT(payroll_item_id) AS employees_count\n    FROM act_payroll_items GROUP BY payroll_id\n) items ON items.payroll_id = act_payrolls.payroll_id"
+    },
     "act_vw_product_barcode_links": {
       "viewName": "act_vw_product_barcode_links",
       "viewColumns": {
@@ -36243,7 +43237,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": ""
         }
       },
-      "viewQuery": "SELECT \nact_vw_purchase_invoice_products.product_id,\nact_vw_purchase_invoice_products.product_quantity,\nact_vw_purchase_invoice_products.product_uom_name,\nact_vw_purchase_invoice_products.product_amount,\nact_vw_purchase_invoice_products.product_description,\nact_vw_purchase_invoice_products.purchase_invoice_id AS document_id,\nact_vw_purchase_invoice_products.product_price_final,\nact_vw_purchase_invoices.purchase_invoice_datetime AS document_datetime,\nact_vw_purchase_invoices.purchase_invoice_number AS document_number,\nact_vw_purchase_invoices.supplier_id,\nact_vw_purchase_invoices.party_name,\nact_vw_purchase_invoices.party_id,\nact_vw_purchase_invoices.party_name,\n'PURCHASE_INVOICE' AS document_type \nFROM act_vw_purchase_invoice_products LEFT JOIN act_vw_purchase_invoices ON act_vw_purchase_invoice_products.purchase_invoice_id = act_vw_purchase_invoices.purchase_invoice_id"
+      "viewQuery": "SELECT \nact_vw_purchase_invoice_products.product_id,\nact_vw_purchase_invoice_products.product_quantity,\nact_vw_purchase_invoice_products.product_uom_name,\nact_vw_purchase_invoice_products.product_amount,\nact_vw_purchase_invoice_products.product_description,\nact_vw_purchase_invoice_products.purchase_invoice_id AS document_id,\nact_vw_purchase_invoice_products.product_price_final,\nact_vw_purchase_invoices.purchase_invoice_datetime AS document_datetime,\nact_vw_purchase_invoices.purchase_invoice_number AS document_number,\nact_vw_purchase_invoices.supplier_id,\nact_vw_purchase_invoices.party_id,\nact_vw_purchase_invoices.party_name,\n'PURCHASE_INVOICE' AS document_type \nFROM act_vw_purchase_invoice_products LEFT JOIN act_vw_purchase_invoices ON act_vw_purchase_invoice_products.purchase_invoice_id = act_vw_purchase_invoices.purchase_invoice_id"
     },
     "act_vw_product_orders": {
       "viewName": "act_vw_product_orders",
@@ -36640,7 +43634,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": ""
         }
       },
-      "viewQuery": "SELECT \nact_vw_sale_invoice_products.product_id,\nact_vw_sale_invoice_products.product_quantity,\nact_vw_sale_invoice_products.product_uom_name,\nact_vw_sale_invoice_products.product_amount,\nact_vw_sale_invoice_products.product_description,\nact_vw_sale_invoice_products.sale_invoice_id AS document_id,\nact_vw_sale_invoice_products.product_price_final,\nact_vw_sale_invoices.sale_invoice_datetime AS document_datetime,\nact_vw_sale_invoices.sale_invoice_number AS document_number,\nact_vw_sale_invoices.customer_id,\nact_vw_sale_invoices.party_name,\nact_vw_sale_invoices.party_id,\nact_vw_sale_invoices.party_name,\n'SALE_INVOICE' AS document_type \nFROM act_vw_sale_invoice_products LEFT JOIN act_vw_sale_invoices ON act_vw_sale_invoice_products.sale_invoice_id = act_vw_sale_invoices.sale_invoice_id"
+      "viewQuery": "SELECT \nact_vw_sale_invoice_products.product_id,\nact_vw_sale_invoice_products.product_quantity,\nact_vw_sale_invoice_products.product_uom_name,\nact_vw_sale_invoice_products.product_amount,\nact_vw_sale_invoice_products.product_description,\nact_vw_sale_invoice_products.sale_invoice_id AS document_id,\nact_vw_sale_invoice_products.product_price_final,\nact_vw_sale_invoices.sale_invoice_datetime AS document_datetime,\nact_vw_sale_invoices.sale_invoice_number AS document_number,\nact_vw_sale_invoices.customer_id,\nact_vw_sale_invoices.party_id,\nact_vw_sale_invoices.party_name,\n'SALE_INVOICE' AS document_type \nFROM act_vw_sale_invoice_products LEFT JOIN act_vw_sale_invoices ON act_vw_sale_invoice_products.sale_invoice_id = act_vw_sale_invoices.sale_invoice_id"
     },
     "act_vw_product_purchase_details": {
       "viewName": "act_vw_product_purchase_details",
@@ -36995,6 +43989,172 @@ export const dataDictionaryJson = {
         }
       },
       "viewQuery": "SELECT act_product_uoms.product_uom_name AS stock_uom_name, \nmin_uoms.product_uom_name AS minimum_stock_uom_name,\nmax_uoms.product_uom_name AS maximum_stock_uom_name,\nreorder_uoms.product_uom_name AS reorder_level_uom_name,\nact_product_stock_details.* FROM act_product_stock_details \nLEFT JOIN act_product_uoms ON act_product_stock_details.stock_uom_id=act_product_uoms.product_uom_id\nLEFT JOIN act_product_uoms AS min_uoms ON act_product_stock_details.minimum_stock_uom_id=min_uoms .product_uom_id\nLEFT JOIN act_product_uoms AS max_uoms ON act_product_stock_details.maximum_stock_uom_id=max_uoms .product_uom_id\nLEFT JOIN act_product_uoms AS reorder_uoms ON act_product_stock_details.reorder_level_uom_id=reorder_uoms.product_uom_id"
+    },
+    "act_vw_production_jobs": {
+      "viewName": "act_vw_production_jobs",
+      "viewColumns": {
+        "production_job_id": {
+          "columnName": "production_job_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "production_job_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "production_job_number": {
+          "columnName": "production_job_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "production_job_number"
+        },
+        "production_job_datetime": {
+          "columnName": "production_job_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "production_job_datetime"
+        },
+        "target_completion_datetime": {
+          "columnName": "target_completion_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "target_completion_datetime"
+        },
+        "start_datetime": {
+          "columnName": "start_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "start_datetime"
+        },
+        "actual_completion_datetime": {
+          "columnName": "actual_completion_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "actual_completion_datetime"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "product_sku": {
+          "columnName": "product_sku",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "product_sku"
+        },
+        "bom_id": {
+          "columnName": "bom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "bom_id"
+        },
+        "bom_name": {
+          "columnName": "bom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_boms",
+          "columnSourceOriginalColumn": "bom_name"
+        },
+        "planned_quantity": {
+          "columnName": "planned_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "planned_quantity"
+        },
+        "produced_quantity": {
+          "columnName": "produced_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "produced_quantity"
+        },
+        "production_job_status": {
+          "columnName": "production_job_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "production_job_status"
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "is_finalized"
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "sale_order_id"
+        },
+        "production_job_remarks": {
+          "columnName": "production_job_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "production_job_remarks"
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "created_datetime"
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_production_jobs",
+          "columnSourceOriginalColumn": "updated_datetime"
+        }
+      },
+      "viewQuery": "SELECT\n    act_vw_products.product_name,\n    act_vw_products.product_sku,\n    act_boms.bom_name,\n    act_production_jobs.*\nFROM act_production_jobs\nLEFT JOIN act_vw_products ON act_production_jobs.product_id = act_vw_products.product_id\nLEFT JOIN act_boms ON act_production_jobs.bom_id = act_boms.bom_id"
     },
     "act_vw_products": {
       "viewName": "act_vw_products",
@@ -40819,6 +47979,76 @@ export const dataDictionaryJson = {
       },
       "viewQuery": "SELECT act_vw_suppliers.supplier_type,act_vw_suppliers.party_id,act_vw_suppliers.party_name,act_vw_suppliers.legal_identifier,\nact_addresses.address_line_1,\nact_addresses.address_line_2,\nact_addresses.landmark,\nact_addresses.latitude,\nact_addresses.longitude,\nact_addresses.city_name,\nact_addresses.postal_code,\nact_addresses.state_name,\nact_addresses.country_name,\nact_purchase_orders.* FROM act_purchase_orders \nLEFT JOIN act_vw_suppliers ON act_purchase_orders.supplier_id = act_vw_suppliers.supplier_id\nLEFT JOIN act_addresses ON act_purchase_orders.address_id= act_addresses.address_id"
     },
+    "act_vw_purchase_price_lists": {
+      "viewName": "act_vw_purchase_price_lists",
+      "viewColumns": {
+        "purchase_price_list_id": {
+          "columnName": "purchase_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "purchase_price_list_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "purchase_price_list_name": {
+          "columnName": "purchase_price_list_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "purchase_price_list_name"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "discount_percentage": {
+          "columnName": "discount_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "discount_percentage"
+        },
+        "is_active": {
+          "columnName": "is_active",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "is_active"
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "created_datetime"
+        },
+        "purchase_price_list_remarks": {
+          "columnName": "purchase_price_list_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_purchase_price_lists",
+          "columnSourceOriginalColumn": "purchase_price_list_remarks"
+        }
+      },
+      "viewQuery": "SELECT * FROM act_purchase_price_lists"
+    },
     "act_vw_purchase_register": {
       "viewName": "act_vw_purchase_register",
       "viewColumns": {
@@ -42531,6 +49761,330 @@ export const dataDictionaryJson = {
         }
       },
       "viewQuery": "SELECT act_vw_suppliers.supplier_type,act_vw_suppliers.party_id,act_vw_suppliers.party_name,act_vw_suppliers.legal_identifier,\nact_addresses.address_line_1,\nact_addresses.address_line_2,\nact_addresses.landmark,\nact_addresses.latitude,\nact_addresses.longitude,\nact_addresses.city_name,\nact_addresses.postal_code,\nact_addresses.state_name,\nact_addresses.country_name,\nact_purchase_returns.* FROM act_purchase_returns \nLEFT JOIN act_vw_suppliers ON act_purchase_returns.supplier_id = act_vw_suppliers.supplier_id\nLEFT JOIN act_addresses ON act_purchase_returns.address_id= act_addresses.address_id"
+    },
+    "act_vw_receipt_note_products": {
+      "viewName": "act_vw_receipt_note_products",
+      "viewColumns": {
+        "receipt_note_product_id": {
+          "columnName": "receipt_note_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "receipt_note_product_id"
+        },
+        "receipt_note_id": {
+          "columnName": "receipt_note_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "receipt_note_id"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_product_uoms",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_note_products",
+          "columnSourceOriginalColumn": "display_index"
+        }
+      },
+      "viewQuery": "SELECT\n    act_products.product_name,\n    act_products.hsn_code,\n    act_product_uoms.product_uom_name,\n    rnp.*\nFROM act_receipt_note_products rnp\nLEFT JOIN act_products ON rnp.product_id = act_products.product_id\nLEFT JOIN act_product_uoms ON rnp.product_uom_id = act_product_uoms.product_uom_id"
+    },
+    "act_vw_receipt_notes": {
+      "viewName": "act_vw_receipt_notes",
+      "viewColumns": {
+        "supplier_type": {
+          "columnName": "supplier_type",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_suppliers",
+          "columnSourceOriginalColumn": "supplier_type"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_suppliers",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_suppliers",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_suppliers",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "address_line_1": {
+          "columnName": "address_line_1",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "address_line_1"
+        },
+        "address_line_2": {
+          "columnName": "address_line_2",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "address_line_2"
+        },
+        "landmark": {
+          "columnName": "landmark",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "landmark"
+        },
+        "city_name": {
+          "columnName": "city_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "city_name"
+        },
+        "postal_code": {
+          "columnName": "postal_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "postal_code"
+        },
+        "state_name": {
+          "columnName": "state_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "state_name"
+        },
+        "country_name": {
+          "columnName": "country_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "country_name"
+        },
+        "receipt_note_id": {
+          "columnName": "receipt_note_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "receipt_note_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "supplier_id": {
+          "columnName": "supplier_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "supplier_id"
+        },
+        "receipt_note_number": {
+          "columnName": "receipt_note_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "receipt_note_number"
+        },
+        "receipt_note_datetime": {
+          "columnName": "receipt_note_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "receipt_note_datetime"
+        },
+        "purchase_order_id": {
+          "columnName": "purchase_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "purchase_order_id"
+        },
+        "supplier_invoice_number": {
+          "columnName": "supplier_invoice_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "supplier_invoice_number"
+        },
+        "receipt_note_amount": {
+          "columnName": "receipt_note_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "receipt_note_amount"
+        },
+        "receipt_note_status": {
+          "columnName": "receipt_note_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "receipt_note_status"
+        },
+        "is_draft": {
+          "columnName": "is_draft",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "is_draft"
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "is_finalized"
+        },
+        "products_count": {
+          "columnName": "products_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "products_count"
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "created_datetime"
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_receipt_notes",
+          "columnSourceOriginalColumn": "updated_datetime"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_suppliers.supplier_type,\nact_vw_suppliers.party_id,\nact_vw_suppliers.party_name,\nact_vw_suppliers.legal_identifier,\nact_addresses.address_line_1,\nact_addresses.address_line_2,\nact_addresses.landmark,\nact_addresses.city_name,\nact_addresses.postal_code,\nact_addresses.state_name,\nact_addresses.country_name,\nact_receipt_notes.* \nFROM act_receipt_notes\nLEFT JOIN act_vw_suppliers ON act_receipt_notes.supplier_id = act_vw_suppliers.supplier_id \nLEFT JOIN act_addresses ON act_receipt_notes.address_id = act_addresses.address_id"
     },
     "act_vw_sale_invoice_chargeable_services": {
       "viewName": "act_vw_sale_invoice_chargeable_services",
@@ -46083,6 +53637,598 @@ export const dataDictionaryJson = {
         }
       },
       "viewQuery": "SELECT \nact_vw_customers.customer_category,\nact_vw_customers.party_name,\nact_vw_customers.party_id,\nact_vw_customers.legal_identifier,\nact_addresses.address_line_1,\nact_addresses.address_line_2,\nact_addresses.landmark,\nact_addresses.latitude,\nact_addresses.longitude,\nact_addresses.city_name,\nact_addresses.postal_code,\nact_addresses.state_name,\nact_addresses.country_name,\nact_sale_maintenances.* \nFROM act_sale_maintenances \nLEFT JOIN act_vw_customers ON act_sale_maintenances.customer_id = act_vw_customers.customer_id \nLEFT JOIN act_addresses ON act_sale_maintenances.address_id = act_addresses.address_id"
+    },
+    "act_vw_sale_order_products": {
+      "viewName": "act_vw_sale_order_products",
+      "viewColumns": {
+        "sale_order_product_id": {
+          "columnName": "sale_order_product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "sale_order_product_id"
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "sale_order_id"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_product_uoms",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_tax_rates",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_price_mrp": {
+          "columnName": "product_price_mrp",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_price_mrp"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_order_products",
+          "columnSourceOriginalColumn": "display_index"
+        }
+      },
+      "viewQuery": "SELECT\n    act_vw_products.product_name,\n    act_vw_products.hsn_code,\n    act_vw_products.product_image_media,\n    act_tax_rates.tax_rate_name,\n    act_product_uoms.product_uom_name,\n    sop.*\nFROM act_sale_order_products sop\nLEFT JOIN act_vw_products ON sop.product_id = act_vw_products.product_id\nLEFT JOIN act_product_uoms ON sop.product_uom_id = act_product_uoms.product_uom_id \nLEFT JOIN act_tax_rates ON sop.tax_rate_id = act_tax_rates.tax_rate_id"
+    },
+    "act_vw_sale_order_summary": {
+      "viewName": "act_vw_sale_order_summary",
+      "viewColumns": {
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_id"
+        },
+        "products_count": {
+          "columnName": "products_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "products_amount": {
+          "columnName": "products_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "chargeable_services_count": {
+          "columnName": "chargeable_services_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "chargeable_services_amount": {
+          "columnName": "chargeable_services_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "expenses_count": {
+          "columnName": "expenses_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "expenses_amount": {
+          "columnName": "expenses_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "payments_count": {
+          "columnName": "payments_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        },
+        "total_amount": {
+          "columnName": "total_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "function",
+          "columnSourceName": "",
+          "columnSourceOriginalColumn": ""
+        }
+      },
+      "viewQuery": "SELECT\n    doc.sale_order_id,\n    IFNULL(prd.products_count, 0) AS products_count,\n    ROUND(IFNULL(prd.products_amount, 0), 4) AS products_amount,\n    IFNULL(ser.chargeable_services_count, 0) AS chargeable_services_count,\n    ROUND(IFNULL(ser.chargeable_services_amount, 0), 4) AS chargeable_services_amount,\n    IFNULL(exp.expenses_count, 0) AS expenses_count,\n    ROUND(IFNULL(exp.expenses_amount, 0), 4) AS expenses_amount,\n    IFNULL(pay.payments_count, 0) AS payments_count,\n    ROUND(IFNULL(prd.products_amount, 0) + IFNULL(ser.chargeable_services_amount, 0) + IFNULL(exp.expenses_amount, 0), 4) AS total_amount\nFROM act_sale_orders doc\nLEFT JOIN (\n    SELECT sale_order_id, COUNT(sale_order_product_id) AS products_count, SUM(product_amount) AS products_amount\n    FROM act_sale_order_products GROUP BY sale_order_id\n) prd ON prd.sale_order_id = doc.sale_order_id\nLEFT JOIN (\n    SELECT sale_order_id, COUNT(sale_order_chargeable_service_id) AS chargeable_services_count, SUM(chargeable_service_amount) AS chargeable_services_amount\n    FROM act_sale_order_chargeable_services GROUP BY sale_order_id\n) ser ON ser.sale_order_id = doc.sale_order_id\nLEFT JOIN (\n    SELECT sale_order_id, COUNT(sale_order_expense_id) AS expenses_count, SUM(expense_amount) AS expenses_amount\n    FROM act_sale_order_expenses GROUP BY sale_order_id\n) exp ON exp.sale_order_id = doc.sale_order_id\nLEFT JOIN (\n    SELECT sale_order_id, COUNT(sale_order_payment_id) AS payments_count\n    FROM act_sale_order_payments GROUP BY sale_order_id\n) pay ON pay.sale_order_id = doc.sale_order_id"
+    },
+    "act_vw_sale_orders": {
+      "viewName": "act_vw_sale_orders",
+      "viewColumns": {
+        "customer_category": {
+          "columnName": "customer_category",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_customers",
+          "columnSourceOriginalColumn": "customer_category"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_customers",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_customers",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "view",
+          "columnSourceName": "act_vw_customers",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "address_line_1": {
+          "columnName": "address_line_1",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "address_line_1"
+        },
+        "address_line_2": {
+          "columnName": "address_line_2",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "address_line_2"
+        },
+        "landmark": {
+          "columnName": "landmark",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "landmark"
+        },
+        "city_name": {
+          "columnName": "city_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "city_name"
+        },
+        "postal_code": {
+          "columnName": "postal_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "postal_code"
+        },
+        "state_name": {
+          "columnName": "state_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "state_name"
+        },
+        "country_name": {
+          "columnName": "country_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_addresses",
+          "columnSourceOriginalColumn": "country_name"
+        },
+        "sale_order_id": {
+          "columnName": "sale_order_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "customer_id": {
+          "columnName": "customer_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "customer_id"
+        },
+        "sale_order_number": {
+          "columnName": "sale_order_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_number"
+        },
+        "sale_order_datetime": {
+          "columnName": "sale_order_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_datetime"
+        },
+        "expected_delivery_datetime": {
+          "columnName": "expected_delivery_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "expected_delivery_datetime"
+        },
+        "sale_term_id": {
+          "columnName": "sale_term_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_term_id"
+        },
+        "taxing_scheme_id": {
+          "columnName": "taxing_scheme_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "taxing_scheme_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "sale_order_amount": {
+          "columnName": "sale_order_amount",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_amount"
+        },
+        "sale_order_status": {
+          "columnName": "sale_order_status",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_status"
+        },
+        "is_draft": {
+          "columnName": "is_draft",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "is_draft"
+        },
+        "is_finalized": {
+          "columnName": "is_finalized",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "is_finalized"
+        },
+        "sale_order_remarks": {
+          "columnName": "sale_order_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "sale_order_remarks"
+        },
+        "products_count": {
+          "columnName": "products_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "products_count"
+        },
+        "chargeable_services_count": {
+          "columnName": "chargeable_services_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "chargeable_services_count"
+        },
+        "expenses_count": {
+          "columnName": "expenses_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "expenses_count"
+        },
+        "payments_count": {
+          "columnName": "payments_count",
+          "columnType": "INTEGER",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "payments_count"
+        },
+        "address_id": {
+          "columnName": "address_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "address_id"
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "vehicle_number"
+        },
+        "payment_methods_used": {
+          "columnName": "payment_methods_used",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "payment_methods_used"
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "created_datetime"
+        },
+        "updated_datetime": {
+          "columnName": "updated_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_orders",
+          "columnSourceOriginalColumn": "updated_datetime"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_customers.customer_category,\nact_vw_customers.party_name,\nact_vw_customers.party_id,\nact_vw_customers.legal_identifier,\nact_addresses.address_line_1,\nact_addresses.address_line_2,\nact_addresses.landmark,\nact_addresses.city_name,\nact_addresses.postal_code,\nact_addresses.state_name,\nact_addresses.country_name,\nact_sale_orders.* \nFROM act_sale_orders\nLEFT JOIN act_vw_customers ON act_sale_orders.customer_id = act_vw_customers.customer_id \nLEFT JOIN act_addresses ON act_sale_orders.address_id = act_addresses.address_id"
+    },
+    "act_vw_sale_price_lists": {
+      "viewName": "act_vw_sale_price_lists",
+      "viewColumns": {
+        "sale_price_list_id": {
+          "columnName": "sale_price_list_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "sale_price_list_id"
+        },
+        "accountee_id": {
+          "columnName": "accountee_id",
+          "columnType": "UUID",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "accountee_id"
+        },
+        "sale_price_list_name": {
+          "columnName": "sale_price_list_name",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "sale_price_list_name"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "discount_percentage": {
+          "columnName": "discount_percentage",
+          "columnType": "DOUBLE",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "discount_percentage"
+        },
+        "is_active": {
+          "columnName": "is_active",
+          "columnType": "YES_NO",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "is_active"
+        },
+        "created_datetime": {
+          "columnName": "created_datetime",
+          "columnType": "DATETIME",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "created_datetime"
+        },
+        "sale_price_list_remarks": {
+          "columnName": "sale_price_list_remarks",
+          "columnType": "TEXT",
+          "columnProperties": {},
+          "columnSource": "table",
+          "columnSourceName": "act_sale_price_lists",
+          "columnSourceOriginalColumn": "sale_price_list_remarks"
+        }
+      },
+      "viewQuery": "SELECT * FROM act_sale_price_lists"
     },
     "act_vw_sale_proforma_invoice_chargeable_services": {
       "viewName": "act_vw_sale_proforma_invoice_chargeable_services",
@@ -51058,7 +59204,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "product_stock_price"
         }
       },
-      "viewQuery": "SELECT \nSUM(in_total_quantity) AS in_total_quantity, \nSUM(out_total_quantity) AS out_total_quantity, \nSUM(IIF(in_total_quantity IS NULL,0,in_total_quantity) - IIF(out_total_quantity IS NULL,0,out_total_quantity)) AS total_closing_stock, \n(SUM(IIF(in_total_quantity IS NULL,0,in_quantity) - IIF(out_total_quantity IS NULL,0,out_total_quantity)) / IIF(act_vw_current_product_stock_details.stock_uom_quantity IS NULL,1,act_vw_current_product_stock_details.stock_uom_quantity)) AS closing_stock,\nact_vw_current_product_stock_details.stock_uom_id, act_vw_current_product_stock_details.stock_uom_name, act_vw_current_product_stock_details.stock_uom_quantity,\nact_vw_products.* FROM act_vw_products \nLEFT JOIN act_vw_inventory_tracking_entries ON act_vw_products.product_id = act_vw_inventory_tracking_entries.product_id \nLEFT JOIN act_vw_current_product_stock_details ON act_vw_current_product_stock_details.product_id = act_vw_products.product_id \nGROUP BY act_vw_products.product_id"
+      "viewQuery": "SELECT \nSUM(in_total_quantity) AS in_total_quantity, \nSUM(out_total_quantity) AS out_total_quantity, \nSUM(COALESCE(in_total_quantity, 0) - COALESCE(out_total_quantity, 0)) AS total_closing_stock, \n(SUM(COALESCE(in_total_quantity, 0) - COALESCE(out_total_quantity, 0)) / COALESCE(act_vw_current_product_stock_details.stock_uom_quantity, 1)) AS closing_stock,\nact_vw_current_product_stock_details.stock_uom_id, act_vw_current_product_stock_details.stock_uom_name, act_vw_current_product_stock_details.stock_uom_quantity,\nact_vw_products.* FROM act_vw_products \nLEFT JOIN act_vw_inventory_tracking_entries ON act_vw_products.product_id = act_vw_inventory_tracking_entries.product_id \nLEFT JOIN act_vw_current_product_stock_details ON act_vw_current_product_stock_details.product_id = act_vw_products.product_id \nGROUP BY act_vw_products.product_id"
     },
     "act_vw_stock_at_location": {
       "viewName": "act_vw_stock_at_location",
@@ -51318,7 +59464,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "location_id"
         }
       },
-      "viewQuery": "SELECT \nSUM(in_total_quantity) AS in_total_quantity, \nSUM(out_total_quantity) AS out_total_quantity, \nSUM(IIF(in_total_quantity IS NULL,0,in_total_quantity) - IIF(out_total_quantity IS NULL,0,out_total_quantity)) AS total_closing_stock, \n(SUM(IIF(in_total_quantity IS NULL,0,in_total_quantity) - IIF(out_total_quantity IS NULL,0,out_total_quantity)) / IIF(act_vw_current_product_stock_details.stock_uom_quantity IS NULL,1,act_vw_current_product_stock_details.stock_uom_quantity)) AS closing_stock,\nact_vw_current_product_stock_details.stock_uom_id, act_vw_current_product_stock_details.stock_uom_name, act_vw_current_product_stock_details.stock_uom_quantity,\nact_vw_products.*,act_vw_inventory_tracking_entries.location_id FROM act_vw_products \nLEFT JOIN act_vw_inventory_tracking_entries ON act_vw_products.product_id = act_vw_inventory_tracking_entries.product_id \nLEFT JOIN act_vw_current_product_stock_details ON act_vw_current_product_stock_details.product_id = act_vw_products.product_id \nGROUP BY act_vw_products.product_id,location_id"
+      "viewQuery": "SELECT \nSUM(in_total_quantity) AS in_total_quantity, \nSUM(out_total_quantity) AS out_total_quantity, \nSUM(COALESCE(in_total_quantity, 0) - COALESCE(out_total_quantity, 0)) AS total_closing_stock, \n(SUM(COALESCE(in_total_quantity, 0) - COALESCE(out_total_quantity, 0)) / COALESCE(act_vw_current_product_stock_details.stock_uom_quantity, 1)) AS closing_stock,\nact_vw_current_product_stock_details.stock_uom_id, act_vw_current_product_stock_details.stock_uom_name, act_vw_current_product_stock_details.stock_uom_quantity,\nact_vw_products.*,act_vw_inventory_tracking_entries.location_id FROM act_vw_products \nLEFT JOIN act_vw_inventory_tracking_entries ON act_vw_products.product_id = act_vw_inventory_tracking_entries.product_id \nLEFT JOIN act_vw_current_product_stock_details ON act_vw_current_product_stock_details.product_id = act_vw_products.product_id \nGROUP BY act_vw_products.product_id,location_id"
     },
     "act_vw_stock_at_storage_location": {
       "viewName": "act_vw_stock_at_storage_location",
@@ -51568,7 +59714,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": "storage_location_id"
         }
       },
-      "viewQuery": "SELECT \nSUM(in_total_quantity ) AS in_total_quantity , \nSUM(out_total_quantity) AS out_total_quantity, \nSUM(IIF(in_total_quantity IS NULL,0,in_total_quantity ) - IIF(out_total_quantity IS NULL,0,out_total_quantity)) AS total_closing_stock, \n(SUM(IIF(in_total_quantity IS NULL,0,in_total_quantity ) - IIF(out_total_quantity IS NULL,0,out_total_quantity)) / IIF(act_vw_current_product_stock_details.stock_uom_quantity IS NULL,1,act_vw_current_product_stock_details.stock_uom_quantity)) AS closing_stock,\nact_vw_current_product_stock_details.stock_uom_id, act_vw_current_product_stock_details.stock_uom_name, act_vw_current_product_stock_details.stock_uom_quantity,\nact_vw_products.*,act_vw_inventory_tracking_entries.storage_location_id FROM act_vw_products \nLEFT JOIN act_vw_inventory_tracking_entries ON act_vw_products.product_id = act_vw_inventory_tracking_entries.product_id \nLEFT JOIN act_vw_current_product_stock_details ON act_vw_current_product_stock_details.product_id = act_vw_products.product_id \nGROUP BY act_vw_products.product_id,storage_location_id"
+      "viewQuery": "SELECT \nSUM(in_total_quantity ) AS in_total_quantity , \nSUM(out_total_quantity) AS out_total_quantity, \nSUM(COALESCE(in_total_quantity, 0) - COALESCE(out_total_quantity, 0)) AS total_closing_stock, \n(SUM(COALESCE(in_total_quantity, 0) - COALESCE(out_total_quantity, 0)) / COALESCE(act_vw_current_product_stock_details.stock_uom_quantity, 1)) AS closing_stock,\nact_vw_current_product_stock_details.stock_uom_id, act_vw_current_product_stock_details.stock_uom_name, act_vw_current_product_stock_details.stock_uom_quantity,\nact_vw_products.*,act_vw_inventory_tracking_entries.storage_location_id FROM act_vw_products \nLEFT JOIN act_vw_inventory_tracking_entries ON act_vw_products.product_id = act_vw_inventory_tracking_entries.product_id \nLEFT JOIN act_vw_current_product_stock_details ON act_vw_current_product_stock_details.product_id = act_vw_products.product_id \nGROUP BY act_vw_products.product_id,storage_location_id"
     },
     "act_vw_stock_update_inventory_tracking_entries": {
       "viewName": "act_vw_stock_update_inventory_tracking_entries",
@@ -52540,6 +60686,1185 @@ export const dataDictionaryJson = {
       },
       "viewQuery": "SELECT \nSUM(product_total_quantity) AS total_quantity,\nSUM(product_amount) AS total_amount,\nCOUNT(act_purchase_invoices.purchase_invoice_id) AS invoices_count,\nMAX(act_purchase_invoices.purchase_invoice_datetime) AS last_transaction_time,\nact_products.product_name, act_products.product_id, act_products.product_sku, \nact_suppliers.supplier_id,act_suppliers.party_id,act_parties.party_name\nFROM act_purchase_invoice_products \nLEFT JOIN act_purchase_invoices ON act_purchase_invoice_products.purchase_invoice_id = act_purchase_invoices.purchase_invoice_id\nLEFT JOIN act_products ON act_purchase_invoice_products.product_id = act_products.product_id\nLEFT JOIN act_suppliers ON act_purchase_invoices.supplier_id = act_suppliers.supplier_id \nLEFT JOIN act_parties ON act_suppliers.party_id = act_parties.party_id \nWHERE act_purchase_invoices.supplier_id IS NOT NULL\nGROUP BY act_products.product_id"
     },
+    "act_vw_supplier_purchase_invoice_chargeable_services": {
+      "viewName": "act_vw_supplier_purchase_invoice_chargeable_services",
+      "viewColumns": {
+        "supplier_type": {
+          "columnName": "supplier_type",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "supplier_type"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "supplier_id": {
+          "columnName": "supplier_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "supplier_id"
+        },
+        "purchase_invoice_amount": {
+          "columnName": "purchase_invoice_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "purchase_invoice_amount"
+        },
+        "purchase_invoice_datetime": {
+          "columnName": "purchase_invoice_datetime",
+          "columnType": "DATETIME",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "purchase_invoice_datetime"
+        },
+        "purchase_invoice_number": {
+          "columnName": "purchase_invoice_number",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "purchase_invoice_number"
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "vehicle_number"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_amount"
+        },
+        "chargeable_service_name": {
+          "columnName": "chargeable_service_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "chargeable_service_uom_name": {
+          "columnName": "chargeable_service_uom_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_name"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_total_quantity": {
+          "columnName": "chargeable_service_total_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_total_quantity"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "purchase_invoice_chargeable_service_id": {
+          "columnName": "purchase_invoice_chargeable_service_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "purchase_invoice_chargeable_service_id"
+        },
+        "purchase_invoice_id": {
+          "columnName": "purchase_invoice_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "purchase_invoice_id"
+        },
+        "chargeable_service_status": {
+          "columnName": "chargeable_service_status",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "purchase_invoice_chargeable_service_remarks": {
+          "columnName": "purchase_invoice_chargeable_service_remarks",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "purchase_invoice_chargeable_service_remarks"
+        },
+        "chargeable_service_charge_standard": {
+          "columnName": "chargeable_service_charge_standard",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_standard"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_purchase_invoices.supplier_type,\nact_vw_purchase_invoices.party_name,\nact_vw_purchase_invoices.party_id,\nact_vw_purchase_invoices.legal_identifier,\nact_vw_purchase_invoices.supplier_id,\nact_vw_purchase_invoices.purchase_invoice_amount,\nact_vw_purchase_invoices.purchase_invoice_datetime,\nact_vw_purchase_invoices.purchase_invoice_number,\nact_vw_purchase_invoices.vehicle_number,\nact_vw_purchase_invoice_chargeable_services.* FROM act_vw_purchase_invoice_chargeable_services\nLEFT JOIN act_vw_purchase_invoices ON act_vw_purchase_invoices.purchase_invoice_id = act_vw_purchase_invoice_chargeable_services.purchase_invoice_id"
+    },
+    "act_vw_supplier_purchase_invoice_products": {
+      "viewName": "act_vw_supplier_purchase_invoice_products",
+      "viewColumns": {
+        "supplier_type": {
+          "columnName": "supplier_type",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "supplier_type"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "supplier_id": {
+          "columnName": "supplier_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "supplier_id"
+        },
+        "purchase_invoice_amount": {
+          "columnName": "purchase_invoice_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "purchase_invoice_amount"
+        },
+        "purchase_invoice_datetime": {
+          "columnName": "purchase_invoice_datetime",
+          "columnType": "DATETIME",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "purchase_invoice_datetime"
+        },
+        "purchase_invoice_number": {
+          "columnName": "purchase_invoice_number",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "purchase_invoice_number"
+        },
+        "vehicle_number": {
+          "columnName": "vehicle_number",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoices",
+          "columnSourceOriginalColumn": "vehicle_number"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "tax_amount"
+        },
+        "rounding_amount": {
+          "columnName": "rounding_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "rounding_amount"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "inventory_tracking_id": {
+          "columnName": "inventory_tracking_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "inventory_tracking_id"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_price_mrp": {
+          "columnName": "product_price_mrp",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_price_mrp"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "purchase_invoice_id": {
+          "columnName": "purchase_invoice_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "purchase_invoice_id"
+        },
+        "purchase_invoice_product_id": {
+          "columnName": "purchase_invoice_product_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "purchase_invoice_product_id"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "purchase_invoice_product_remarks": {
+          "columnName": "purchase_invoice_product_remarks",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "purchase_invoice_product_remarks"
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "product_batch_code"
+        },
+        "manufacturing_time": {
+          "columnName": "manufacturing_time",
+          "columnType": "DATETIME",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "manufacturing_time"
+        },
+        "expiry_time": {
+          "columnName": "expiry_time",
+          "columnType": "DATETIME",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_invoice_products",
+          "columnSourceOriginalColumn": "expiry_time"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_purchase_invoices.supplier_type,\nact_vw_purchase_invoices.party_name,\nact_vw_purchase_invoices.party_id,\nact_vw_purchase_invoices.legal_identifier,\nact_vw_purchase_invoices.supplier_id,\nact_vw_purchase_invoices.purchase_invoice_amount,\nact_vw_purchase_invoices.purchase_invoice_datetime,\nact_vw_purchase_invoices.purchase_invoice_number,\nact_vw_purchase_invoices.vehicle_number,\nact_vw_purchase_invoice_products.* FROM act_vw_purchase_invoice_products\nLEFT JOIN act_vw_purchase_invoices ON act_vw_purchase_invoices.purchase_invoice_id = act_vw_purchase_invoice_products.purchase_invoice_id"
+    },
+    "act_vw_supplier_purchase_return_chargeable_services": {
+      "viewName": "act_vw_supplier_purchase_return_chargeable_services",
+      "viewColumns": {
+        "supplier_type": {
+          "columnName": "supplier_type",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "supplier_type"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "supplier_id": {
+          "columnName": "supplier_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "supplier_id"
+        },
+        "purchase_return_amount": {
+          "columnName": "purchase_return_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "purchase_return_amount"
+        },
+        "purchase_return_datetime": {
+          "columnName": "purchase_return_datetime",
+          "columnType": "DATETIME",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "purchase_return_datetime"
+        },
+        "purchase_return_number": {
+          "columnName": "purchase_return_number",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "purchase_return_number"
+        },
+        "chargeable_service_name": {
+          "columnName": "chargeable_service_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_name"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "chargeable_service_uom_name": {
+          "columnName": "chargeable_service_uom_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_name"
+        },
+        "chargeable_service_charge_gross": {
+          "columnName": "chargeable_service_charge_gross",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_gross"
+        },
+        "chargeable_service_charge_final": {
+          "columnName": "chargeable_service_charge_final",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_final"
+        },
+        "chargeable_service_description": {
+          "columnName": "chargeable_service_description",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_description"
+        },
+        "chargeable_service_id": {
+          "columnName": "chargeable_service_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_id"
+        },
+        "chargeable_service_quantity": {
+          "columnName": "chargeable_service_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_quantity"
+        },
+        "chargeable_service_uom_id": {
+          "columnName": "chargeable_service_uom_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_uom_id"
+        },
+        "chargeable_service_total_quantity": {
+          "columnName": "chargeable_service_total_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_total_quantity"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "purchase_return_chargeable_service_id": {
+          "columnName": "purchase_return_chargeable_service_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "purchase_return_chargeable_service_id"
+        },
+        "purchase_return_id": {
+          "columnName": "purchase_return_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "purchase_return_id"
+        },
+        "chargeable_service_status": {
+          "columnName": "chargeable_service_status",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "purchase_return_chargeable_service_remarks": {
+          "columnName": "purchase_return_chargeable_service_remarks",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "purchase_return_chargeable_service_remarks"
+        },
+        "chargeable_service_amount": {
+          "columnName": "chargeable_service_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_amount"
+        },
+        "chargeable_service_charge_standard": {
+          "columnName": "chargeable_service_charge_standard",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "chargeable_service_charge_standard"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_chargeable_services",
+          "columnSourceOriginalColumn": "tax_amount"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_purchase_returns.supplier_type,\nact_vw_purchase_returns.party_name,\nact_vw_purchase_returns.party_id,\nact_vw_purchase_returns.legal_identifier,\nact_vw_purchase_returns.supplier_id,\nact_vw_purchase_returns.purchase_return_amount,\nact_vw_purchase_returns.purchase_return_datetime,\nact_vw_purchase_returns.purchase_return_number,\nact_vw_purchase_return_chargeable_services.* FROM act_vw_purchase_return_chargeable_services \nLEFT JOIN act_vw_purchase_returns ON act_vw_purchase_returns.purchase_return_id = act_vw_purchase_return_chargeable_services.purchase_return_id"
+    },
+    "act_vw_supplier_purchase_return_products": {
+      "viewName": "act_vw_supplier_purchase_return_products",
+      "viewColumns": {
+        "supplier_type": {
+          "columnName": "supplier_type",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "supplier_type"
+        },
+        "party_name": {
+          "columnName": "party_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "party_name"
+        },
+        "party_id": {
+          "columnName": "party_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "party_id"
+        },
+        "legal_identifier": {
+          "columnName": "legal_identifier",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "legal_identifier"
+        },
+        "supplier_id": {
+          "columnName": "supplier_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "supplier_id"
+        },
+        "purchase_return_amount": {
+          "columnName": "purchase_return_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "purchase_return_amount"
+        },
+        "purchase_return_datetime": {
+          "columnName": "purchase_return_datetime",
+          "columnType": "DATETIME",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "purchase_return_datetime"
+        },
+        "purchase_return_number": {
+          "columnName": "purchase_return_number",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_returns",
+          "columnSourceOriginalColumn": "purchase_return_number"
+        },
+        "product_name": {
+          "columnName": "product_name",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_name"
+        },
+        "hsn_code": {
+          "columnName": "hsn_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "hsn_code"
+        },
+        "product_image_media": {
+          "columnName": "product_image_media",
+          "columnType": "JSON",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_image_media"
+        },
+        "tax_rate_name": {
+          "columnName": "tax_rate_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "tax_rate_name"
+        },
+        "product_uom_name": {
+          "columnName": "product_uom_name",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_uom_name"
+        },
+        "discount_cash_percentage": {
+          "columnName": "discount_cash_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "discount_cash_percentage"
+        },
+        "discount_rebate_percentage": {
+          "columnName": "discount_rebate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "discount_rebate_percentage"
+        },
+        "discount_trade_percentage": {
+          "columnName": "discount_trade_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "discount_trade_percentage"
+        },
+        "display_index": {
+          "columnName": "display_index",
+          "columnType": "INTEGER",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "display_index"
+        },
+        "inventory_tracking_id": {
+          "columnName": "inventory_tracking_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "inventory_tracking_id"
+        },
+        "product_description": {
+          "columnName": "product_description",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_description"
+        },
+        "product_id": {
+          "columnName": "product_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_id"
+        },
+        "product_price_gross": {
+          "columnName": "product_price_gross",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_price_gross"
+        },
+        "product_price_final": {
+          "columnName": "product_price_final",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_price_final"
+        },
+        "product_quantity": {
+          "columnName": "product_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_quantity"
+        },
+        "product_uom_id": {
+          "columnName": "product_uom_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_uom_id"
+        },
+        "product_total_quantity": {
+          "columnName": "product_total_quantity",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_total_quantity"
+        },
+        "purchase_return_product_id": {
+          "columnName": "purchase_return_product_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "purchase_return_product_id"
+        },
+        "purchase_return_id": {
+          "columnName": "purchase_return_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "purchase_return_id"
+        },
+        "product_status": {
+          "columnName": "product_status",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_status"
+        },
+        "tax_rate_id": {
+          "columnName": "tax_rate_id",
+          "columnType": "UUID",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "tax_rate_id"
+        },
+        "currency_code": {
+          "columnName": "currency_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "currency_code"
+        },
+        "exchange_rate": {
+          "columnName": "exchange_rate",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "exchange_rate"
+        },
+        "purchase_return_product_remarks": {
+          "columnName": "purchase_return_product_remarks",
+          "columnType": "TEXT",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "purchase_return_product_remarks"
+        },
+        "product_batch_code": {
+          "columnName": "product_batch_code",
+          "columnType": "STRING",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_batch_code"
+        },
+        "product_amount": {
+          "columnName": "product_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "product_amount"
+        },
+        "tax_rate_percentage": {
+          "columnName": "tax_rate_percentage",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "tax_rate_percentage"
+        },
+        "rounding_amount": {
+          "columnName": "rounding_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "rounding_amount"
+        },
+        "gross_amount": {
+          "columnName": "gross_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "gross_amount"
+        },
+        "discount_trade_amount": {
+          "columnName": "discount_trade_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "discount_trade_amount"
+        },
+        "discount_cash_amount": {
+          "columnName": "discount_cash_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "discount_cash_amount"
+        },
+        "discount_rebate_amount": {
+          "columnName": "discount_rebate_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "discount_rebate_amount"
+        },
+        "taxable_amount": {
+          "columnName": "taxable_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "taxable_amount"
+        },
+        "tax_amount": {
+          "columnName": "tax_amount",
+          "columnType": "DOUBLE",
+          "columnSource": "view",
+          "columnSourceName": "act_vw_purchase_return_products",
+          "columnSourceOriginalColumn": "tax_amount"
+        }
+      },
+      "viewQuery": "SELECT \nact_vw_purchase_returns.supplier_type,\nact_vw_purchase_returns.party_name,\nact_vw_purchase_returns.party_id,\nact_vw_purchase_returns.legal_identifier,\nact_vw_purchase_returns.supplier_id,\nact_vw_purchase_returns.purchase_return_amount,\nact_vw_purchase_returns.purchase_return_datetime,\nact_vw_purchase_returns.purchase_return_number,\nact_vw_purchase_return_products.* FROM act_vw_purchase_return_products\nLEFT JOIN act_vw_purchase_returns ON act_vw_purchase_returns.purchase_return_id = act_vw_purchase_return_products.purchase_return_id"
+    },
     "act_vw_suppliers": {
       "viewName": "act_vw_suppliers",
       "viewColumns": {
@@ -52830,7 +62155,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": ""
         }
       },
-      "viewQuery": "SELECT SUM(transaction_entry_amount) as credit_amount,count(ledger_account_id) AS entries_count,ledger_account_id,transaction_id FROM act_transaction_entries GROUP BY transaction_id,ledger_account_id HAVING is_credit = 1"
+      "viewQuery": "SELECT SUM(transaction_entry_amount) as credit_amount,count(ledger_account_id) AS entries_count,ledger_account_id,transaction_id FROM act_transaction_entries WHERE is_credit = 1 GROUP BY transaction_id,ledger_account_id"
     },
     "act_vw_transaction_debit_entries": {
       "viewName": "act_vw_transaction_debit_entries",
@@ -52878,7 +62203,7 @@ export const dataDictionaryJson = {
           "columnSourceOriginalColumn": ""
         }
       },
-      "viewQuery": "SELECT SUM(transaction_entry_amount) as debit_amount,count(ledger_account_id) AS entries_count, ledger_account_id,transaction_id FROM act_transaction_entries GROUP BY transaction_id,ledger_account_id HAVING is_credit=0"
+      "viewQuery": "SELECT SUM(transaction_entry_amount) as debit_amount,count(ledger_account_id) AS entries_count, ledger_account_id,transaction_id FROM act_transaction_entries WHERE is_credit = 0 GROUP BY transaction_id,ledger_account_id"
     },
     "act_vw_transaction_entries": {
       "viewName": "act_vw_transaction_entries",
@@ -55394,7 +64719,7 @@ export const dataDictionaryJson = {
     {
       "destinationColumn": "storage_location_image_media_id",
       "destinationTable": "act_storage_locations",
-      "sourceColumn": "media_name",
+      "sourceColumn": "media_id",
       "sourceTable": "act_medias"
     },
     {
